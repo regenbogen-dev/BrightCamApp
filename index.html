@@ -4,292 +4,1116 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bright Cam - サポート / Support</title>
+    <meta name="description" content="シャッターを押すだけで、誰でも鮮やかな写真が撮れるカメラ / Just press the shutter. Vivid photos, for anyone.">
+    <link rel="icon" href="images/icon.png">
     <style>
         :root {
-            --primary: #8C4D00;
-            --bg: #FAFAFA;
-            --card-bg: #FFFFFF;
-            --text: #1D1D1F;
-            --text-secondary: #5C5C61;
-            --border: #E5E5EA;
-            --button-bg: #8C4D00;
-            --button-text: #FFFFFF;
+            --primary: #8C4D00; --bg: #F2F2F7; --card-bg: #FFFFFF; --text: #1D1D1F;
+            --text-secondary: #4A4A4F; --border: #E5E5EA; --mark: #FFB02E;
+            --button-bg: #8C4D00; --button-text: #FFFFFF;
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --primary: #FFB340;
-                --bg: #1C1C1E;
-                --card-bg: #2C2C2E;
-                --text: #F5F5F7;
-                --text-secondary: #A1A1A6;
-                --border: #38383A;
-                --button-bg: #FFB340;
-                --button-text: #1C1C1E;
+                --primary: #FFB340; --bg: #000000; --card-bg: #1C1C1E; --text: #F5F5F7;
+                --text-secondary: #B5B5BA; --border: #38383A; --button-bg: #FFB340; --button-text: #1C1C1E;
             }
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Hiragino Sans', 'Segoe UI', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.75;
+            background: var(--bg); color: var(--text); line-height: 1.75;
         }
-        .hero {
-            background: linear-gradient(160deg, #000000, #2C2C2E);
-            color: #fff;
-            text-align: center;
-            padding: 60px 20px 40px;
-        }
-        .hero h1 { font-weight: 700; margin-bottom: 8px; }
-        .hero p { font-size: 1.1em; opacity: 0.95; }
-        .hero .accent { width: 64px; height: 4px; border-radius: 2px; background: #FFB340; margin: 16px auto 0; }
-        .container { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
-        .card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 28px;
-            margin-bottom: 20px;
-            border: 1px solid var(--border);
-        }
-        .card h2 { font-size: 1.3em; margin-bottom: 16px; color: var(--primary); }
-        .card h3 { font-size: 1.05em; margin: 16px 0 8px; }
-        .card p, .card li { color: var(--text-secondary); font-size: 0.95em; }
-        .card p + p { margin-top: 8px; }
-        .card ul, .card ol { padding-left: 20px; }
-        .card li { margin-bottom: 6px; }
-        .card a { color: var(--primary); word-break: break-all; }
-        .faq-item { margin-bottom: 16px; }
-        .faq-item summary { font-weight: 600; cursor: pointer; padding: 8px 0; list-style: none; }
-        .faq-item summary::-webkit-details-marker { display: none; }
-        .faq-item summary::before { content: "Q. "; color: var(--primary); }
-        .faq-item p { padding: 4px 0 0 24px; }
-        .card a.contact-link {
-            display: inline-block;
-            background: var(--button-bg);
-            color: var(--button-text);
-            text-decoration: none;
-            padding: 12px 32px;
-            border-radius: 12px;
-            font-weight: 600;
-            margin-top: 12px;
-            word-break: normal;
-        }
-        .card a.contact-link:hover { opacity: 0.85; }
-        .back-link { display: inline-block; color: var(--primary); text-decoration: none; padding: 8px 0 16px; font-size: 0.9em; }
-        .back-link:hover { text-decoration: underline; }
-        nav { text-align: center; padding: 16px 20px 0; }
-        nav a { color: var(--primary); text-decoration: none; margin: 0 10px; font-size: 0.9em; display: inline-block; }
-        nav a:hover { text-decoration: underline; }
-        footer { text-align: center; padding: 32px 20px; font-size: 0.8em; color: var(--text-secondary); }
-        footer a { color: var(--primary); }
-        .lang-switch { text-align: center; padding: 10px 0 0; }
+        .hero { background: linear-gradient(160deg, #2B2622, #0B0A09); color: #fff; text-align: center; padding: 56px 20px 36px; }
+        .hero img.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.45); margin-bottom: 16px; }
+        .hero h1 { font-size: 2.4em; font-weight: 700; margin-bottom: 6px; }
+        .hero p { font-size: 1.05em; opacity: .95; }
+        .hero .accent { width: 64px; height: 4px; border-radius: 2px; background: var(--mark); margin: 16px auto 0; }
+        .lang-switch { text-align: center; padding: 14px 0 0; }
         .lang-switch button {
-            background: none;
-            border: 1.5px solid var(--primary);
-            color: var(--primary);
-            padding: 5px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85em;
-            font-weight: 600;
+            background: none; border: 1.5px solid #fff; color: #fff; padding: 5px 16px;
+            border-radius: 8px; cursor: pointer; font-size: .85em; font-weight: 600;
         }
-        .lang-switch button:hover { background: var(--button-bg); color: var(--button-text); }
-        .hero .lang-switch button { border-color: #fff; color: #fff; }
-        .hero .lang-switch button:hover { background: #fff; color: #1C1C1E; }
+        nav { text-align: center; padding: 18px 20px 0; }
+        nav a { color: var(--primary); text-decoration: none; margin: 0 9px; font-size: .9em; display: inline-block; }
+        nav a:hover { text-decoration: underline; }
+        .container { max-width: 760px; margin: 0 auto; padding: 24px 16px 32px; }
+        .card { background: var(--card-bg); border-radius: 16px; padding: 26px 24px; margin-bottom: 20px; border: 1px solid var(--border); }
+        .card h2 { font-size: 1.35em; margin-bottom: 8px; color: var(--primary); }
+        .card p, .card li { color: var(--text-secondary); font-size: .95em; }
+        .card p + p { margin-top: 8px; }
+        .card a { color: var(--primary); word-break: break-all; }
+        .item { padding: 20px 0; border-top: 1px solid var(--border); }
+        .card h2 + .item, .card h2 + p + .item { border-top: none; }
+        .item h3 { font-size: 1.08em; margin-bottom: 6px; color: var(--text); }
+        .item ol, .item ul { padding-left: 1.6em; margin-top: 8px; }
+        .item ol { list-style: none; counter-reset: n; padding-left: 0; }
+        .item ol li { counter-increment: n; position: relative; padding-left: 2.1em; margin-bottom: 6px; }
+        .item ol li::before {
+            content: counter(n); position: absolute; left: 0; top: .2em; width: 1.5em; height: 1.5em; border-radius: 50%;
+            background: var(--mark); color: #000; font-weight: 700; font-size: .85em; line-height: 1.5em; text-align: center;
+        }
+        .item ul li { margin-bottom: 6px; }
+        .figure { margin: 14px auto 6px; max-width: 260px; }
+        .figure.wide { max-width: 100%; }
+        .figure img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border); }
+        .note { font-size: .82em !important; text-align: center; }
+        details { margin-top: 10px; }
+        details summary { cursor: pointer; font-weight: 600; color: var(--primary); font-size: .92em; }
+        details p { margin-top: 6px; }
+        a.contact-link {
+            display: inline-block; background: var(--button-bg); color: var(--button-text) !important; text-decoration: none;
+            padding: 12px 28px; border-radius: 12px; font-weight: 600; margin-top: 12px; word-break: normal;
+        }
+        footer { text-align: center; padding: 28px 20px 40px; font-size: .8em; color: var(--text-secondary); }
+        footer a { color: var(--primary); }
         html.lang-ja [lang="en"] { display: none !important; }
         html.lang-en [lang="ja"] { display: none !important; }
     </style>
 </head>
 <body>
+<!-- このファイルは Scripts/gen_support_page.py で作る（手で直さない。直すのは Docs/USER_GUIDE の元の gen_user_guide.py） -->
 
 <div class="hero">
-    <h1 style="font-size:2.4em;">Bright Cam</h1>
-    <p lang="ja">処理を最小限に抑えた、自然な写りのカメラ</p>
-    <p lang="en">A camera with minimal processing for natural-looking photos</p>
+    <img class="icon" src="images/icon.png" alt="">
+    <h1>Bright Cam</h1>
+    <p lang="ja">シャッターを押すだけで、誰でも鮮やかな写真が撮れるカメラ</p>
+    <p lang="en">Just press the shutter. Vivid photos, for anyone.</p>
     <div class="accent" aria-hidden="true"></div>
-</div>
-
-<div class="lang-switch">
-    <button onclick="toggleLang()">English / 日本語</button>
+    <div class="lang-switch"><button onclick="toggleLang()">English / 日本語</button></div>
 </div>
 
 <nav>
-    <span lang="ja">
-        <a href="#start">はじめに</a>
-        <a href="#features">使い方</a>
-        <a href="#faq">よくある質問</a>
-        <a href="#contact">お問い合わせ</a>
-        <a href="privacy.html">プライバシーポリシー</a>
-    </span>
-    <span lang="en">
-        <a href="#start">Getting Started</a>
-        <a href="#features">Features</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-        <a href="privacy.html">Privacy Policy</a>
-    </span>
+<span lang="ja">
+<a href="#ja-g0">はじめに</a>
+<a href="#ja-g1">撮る</a>
+<a href="#ja-g2">仕上がり</a>
+<a href="#ja-g3">有料の機能</a>
+<a href="#ja-g4">便利な機能</a>
+<a href="#ja-g5">困ったとき</a>
+<a href="#ja-g6">よくある質問</a>
+<a href="#ja-contact">お問い合わせ</a>
+<a href="privacy.html">プライバシーポリシー</a>
+</span>
+<span lang="en">
+<a href="#en-g0">Getting Started</a>
+<a href="#en-g1">Shooting</a>
+<a href="#en-g2">Look</a>
+<a href="#en-g3">Paid Features</a>
+<a href="#en-g4">Handy Features</a>
+<a href="#en-g5">Troubleshooting</a>
+<a href="#en-g6">FAQ</a>
+<a href="#en-contact">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</span>
 </nav>
 
 <div class="container">
-
-    <!-- はじめに / Getting Started -->
-    <div class="card" id="start">
-        <h2 lang="ja">はじめに</h2>
-        <h2 lang="en">Getting Started</h2>
-        <p lang="ja">Bright Cam は、処理を最小限に抑えた、自然な写りのカメラです。</p>
-        <p lang="en">Bright Cam is a camera with minimal processing for natural-looking photos.</p>
-        <p lang="ja">「処理なし」では、AI や複数枚の合成、シャープ、局所的なトーン補正をかけません。ノイズ消しはごく弱く、レンズの歪み補正はします。</p>
-        <p lang="en">Unprocessed shots use no AI, no multi-frame merging, no sharpening and no local tone mapping. Noise reduction is very light, and lens distortion is corrected.</p>
-        <ol lang="ja" style="margin-top:12px;">
-            <li><strong>撮影画面を開く</strong>：Bright Cam を開くと、すぐに撮影画面になります。初めてのときは、カメラと「写真」への追加の許可をお願いします。</li>
-            <li><strong>仕上げを選ぶ</strong>：画面の下にある「そのまま」「風景」「人物」「鮮やか」から選びます。迷ったら「そのまま」で大丈夫です。</li>
-            <li><strong>シャッターを押す</strong>：大きな丸いシャッターか、音量ボタンで撮ります。撮った写真は自動で「写真」アプリに保存されます。</li>
-        </ol>
-        <ol lang="en" style="margin-top:12px;">
-            <li><strong>Open the camera screen</strong>: Bright Cam opens straight to the camera. The first time, it asks for permission to use the camera and to add to Photos.</li>
-            <li><strong>Pick a finish</strong>: Choose Natural, Landscape, Portrait or Vivid below the preview. If you are unsure, Natural is a good start.</li>
-            <li><strong>Press the shutter</strong>: Tap the large round shutter or press a volume button. Your photo is saved to the Photos app automatically.</li>
-        </ol>
-    </div>
-
-    <!-- 使い方 / Features -->
-    <div class="card" id="features">
-        <h2 lang="ja">機能ごとの使い方</h2>
-        <h2 lang="en">Features</h2>
-
-        <div lang="ja">
-            <h3>仕上げ（4つ）</h3>
-            <p>撮ったあとの色の仕上げを4つから選べます。「そのまま」と「風景」は無料です。「風景」は、空の青と緑を少し深く、コントラストをわずかに上げます。「人物」は肌の色を保ち、ほんのり暖かく。「鮮やか」は、くすんだ色ほど強く鮮やかにします。「人物」と「鮮やか」は有料です。プレビューも選んだ仕上げの色で表示されますが、プレビューは目安で、保存した写真と色や明るさがわずかに違うことがあります。</p>
-            <h3>シンプルとマニュアル</h3>
-            <p>「シンプル」では、画面をタップするとその場所にピントと明るさが合い、スライダーで明るさを調整できます。「マニュアル」（有料）では、ISO・シャッター速度・ピント位置を自分で決められます。それぞれ「自動」を押すと自動に戻ります。レンズは、お使いの iPhone にあるもの（超広角・広角・望遠）から選べます。</p>
-            <h3>補助表示（4つ）</h3>
-            <p>撮影画面に、グリッド・水平器・ヒストグラム・白飛びの警告を重ねられます。水平器は、水平から1度以内になると琥珀色に変わります。白飛びの警告は、明るすぎて白くつぶれる部分に赤い縞模様を出します（プレビューの映像で判定する目安です）。「設定」の「撮影画面の補助表示」で、それぞれオンとオフを切り替えます。</p>
-            <h3>RAW も一緒に保存（有料）</h3>
-            <p>「設定」の「RAW も一緒に保存」をオンにすると、RAW（DNG）が仕上げた写真と同じ1枚として「写真」アプリに残ります。「保存の形」では、仕上げた写真を HEIC と JPEG から選べます。</p>
-            <h3>位置情報</h3>
-            <p>「設定」の「位置情報を記録」をオンにすると、写真に撮った場所が付きます。許可のお願いは、オンにしたときだけです。許可をしていないときは設定画面に案内が出るので、「設定を開く」から許可できます。オフのままなら、場所は記録されません。</p>
-            <h3>撮ったあとの見比べ（有料）</h3>
-            <p>撮影画面のモード切り替えの右にあるボタン（または「設定」の「撮ったあとに見比べる」）をオンにすると、撮影のあとに、処理なしの写真と iPhone 標準の写真が並びます。ピンチで拡大、ドラッグで動かすと、2枚が同じ位置・倍率で動きます。「処理なしを残す」「標準を残す」「両方残す」から選べます。処理なしの写真は、すでに「写真」に保存してあります。「標準を残す」を選ぶと標準の写真が追加で保存され、処理なしの写真も残るので、いらなければ「写真」アプリで削除してください。</p>
-            <h3>直前の写真</h3>
-            <p>撮影画面の左下の小さな写真をタップすると、直前に撮った写真を大きく見られます。ピンチで拡大でき、ダブルタップで元に戻ります。「共有」で送ったり、「写真」アプリで開いたりできます。</p>
-            <h3>ロック画面・コントロールセンター・アクションボタンから撮る</h3>
-            <p>iPhone をロックしたまま、ロック画面のカメラのボタンから Bright Cam で撮れます。コントロールセンターに Bright Cam のコントロールを追加すると、そこからも開けます。アクションボタンのある iPhone では、「設定」アプリのアクションボタンで Bright Cam のコントロールを選ぶと、ボタンを押して開けます。ロック中は、設定・直前の写真・見比べ・購入の画面は出ません。購入済みなら、ロック中も有料の仕上げとマニュアルが使え、設定で RAW も一緒に保存をオンにしていれば RAW も残ります。ロック中に「写真」へ直接保存できなかった写真は一時的に預かり、Bright Cam を開いたときに「写真」アプリへ追加します。</p>
-            <h3>カメラコントロール（iPhone 16 以降）</h3>
-            <p>カメラコントロールのある iPhone では、押して撮影できます。指でなぞって、明るさと仕上げを変えられます。未購入のときの仕上げは「そのまま」と「風景」の2つ、購入後は4つです。</p>
-            <h3>購入と復元</h3>
-            <p>有料の機能（仕上げ「人物」「鮮やか」、マニュアル、RAW も一緒に保存、撮ったあとの見比べ）は、一度の購入でずっと使えます。広告はなく、サブスクリプション（毎月・毎年の支払い）もありません。有料の機能を押すと購入画面が出ます。機種変更や再インストールのあとは、「設定」の「購入を復元」を押すと戻ります。</p>
-            <h3>保存に失敗したとき</h3>
-            <p>「保存できませんでした」と表示されても、写真は消えていません。「もう一度保存」を押すと保存し直せます。「写真」への追加が許可されていないときは、設定アプリで許可してから、もう一度保存してください。</p>
-            <h3>シャッター音</h3>
-            <p>Bright Cam には、シャッター音を消す設定はありません。日本の iPhone では、カメラの音を消すことはできません。静かな場所では、周りの人に配慮して撮ってください。</p>
-        </div>
-
-        <div lang="en">
-            <h3>Finishes (four)</h3>
-            <p>Choose from four color finishes. Natural and Landscape are free. Landscape deepens sky blues and greens slightly and raises contrast a touch. Portrait keeps skin tones and adds a slight warmth. Vivid boosts dull colors the most. Portrait and Vivid are paid. The preview also shows the finish you chose, but it is only a guide: the saved photo may differ slightly in color and brightness.</p>
-            <h3>Simple and Manual</h3>
-            <p>In Simple, tap the screen to set focus and brightness there, and use the slider to adjust brightness. In Manual (paid), you set ISO, shutter speed and focus yourself. Tap Auto next to each one to return it to automatic. You can pick any lens your iPhone has (Ultra Wide, Wide, Tele).</p>
-            <h3>Guides (four)</h3>
-            <p>Overlay a grid, a level, a histogram and a highlight clipping warning on the camera screen. The level turns amber when you are within 1 degree of level. The clipping warning shows red stripes over areas that are so bright they turn pure white (an estimate based on the preview). Turn each on or off in Settings under Camera screen guides.</p>
-            <h3>Also save RAW (paid)</h3>
-            <p>Turn on Also save RAW in Settings to keep the RAW (DNG) together with the finished photo as one item in the Photos app. Save format lets you choose HEIC or JPEG for the finished photo.</p>
-            <h3>Location</h3>
-            <p>Turn on Record location in Settings to add where a photo was taken. Bright Cam asks for permission only when you turn this on. If access is off, Settings shows a note, and Open Settings takes you to where you can allow it. While it is off, no location is recorded.</p>
-            <h3>Compare after shooting (paid)</h3>
-            <p>Turn on the button to the right of the mode switch on the camera screen (or Compare after shooting in Settings) to see the unprocessed photo and the iPhone standard photo side by side after each shot. Pinch to zoom and drag to move; both photos zoom and move together. Choose Keep unprocessed, Keep standard or Keep both. The unprocessed photo is already saved to Photos. Keep standard saves the standard photo as an extra and the unprocessed photo stays, so delete it in the Photos app if you do not need it.</p>
-            <h3>Last Photo</h3>
-            <p>Tap the small photo at the bottom left of the camera screen to see your last shot larger. Pinch to zoom and double-tap to reset. Use Share to send it, or open it in the Photos app.</p>
-            <h3>Shooting from the Lock Screen, Control Center and Action button</h3>
-            <p>You can shoot with Bright Cam without unlocking, from the camera button on the Lock Screen. Add the Bright Cam control to Control Center to open it from there as well. On an iPhone with an Action button, choose the Bright Cam control for the Action button in the Settings app. While locked, Settings, Last Photo, Compare and purchase screens are not shown. If you have purchased, the paid finishes and Manual also work while locked, and RAW is saved too if Also save RAW is on in Settings. Photos that could not be saved to Photos directly while locked are kept temporarily and added to the Photos app when you open Bright Cam.</p>
-            <h3>Camera Control (iPhone 16 and later)</h3>
-            <p>On an iPhone with Camera Control, press it to take a photo. Slide your finger on it to change brightness and finish. Before purchase you can pick two finishes (Natural and Landscape); after purchase, all four.</p>
-            <h3>Purchase and restore</h3>
-            <p>The paid features (Portrait and Vivid finishes, Manual, Also save RAW, and Compare after shooting) unlock with a single purchase, for good. There are no ads and no subscription (no monthly or yearly payments). Tapping a paid feature shows the purchase screen. After changing iPhones or reinstalling, tap Restore Purchases in Settings to get it back.</p>
-            <h3>If saving fails</h3>
-            <p>If you see Couldn't Save, the photo has not been lost. Tap Save Again to try once more. If adding to Photos is not allowed, allow it in the Settings app first and then save again.</p>
-            <h3>Shutter sound</h3>
-            <p>Bright Cam has no setting to turn off the shutter sound, and the camera sound cannot be turned off on iPhones sold in Japan. In quiet places, please be considerate of the people around you.</p>
-        </div>
-    </div>
-
-    <!-- FAQ -->
-    <div class="card" id="faq">
-        <h2 lang="ja">よくある質問</h2>
-        <h2 lang="en">FAQ</h2>
-
-        <div lang="ja">
-            <details class="faq-item">
-                <summary>撮った写真はどこに保存されますか？</summary>
-                <p>iPhone の「写真」アプリに保存されます。Bright Cam の中に別に溜めることはありません。写真や位置情報を、Bright Cam が外部に送ることもありません。</p>
-            </details>
-            <details class="faq-item">
-                <summary>無料でどこまで使えますか？</summary>
-                <p>仕上げ「そのまま」「風景」、シンプルの撮影、処理なしの撮影、補助表示4つ、位置情報の記録、ロック画面・コントロールセンター・アクションボタン・カメラコントロールからの起動は無料です。仕上げ「人物」「鮮やか」、マニュアル、RAW も一緒に保存、撮ったあとの見比べが有料です。</p>
-            </details>
-            <details class="faq-item">
-                <summary>機種変更したら、購入は引き継げますか？</summary>
-                <p>同じ Apple ID で、新しい iPhone の Bright Cam を開き、「設定」の「購入を復元」を押してください。もう一度払う必要はありません。</p>
-            </details>
-            <details class="faq-item">
-                <summary>「カメラが使えません」などと出て、撮影できません。</summary>
-                <p>「カメラの許可がありません」と出たときは、「設定を開く」からカメラの使用を許可してください。「「写真」への保存が許可されていません」と出たときも、「設定を開く」から「写真」への追加を許可してください。「カメラが使えません」と出たときは、ほかのアプリがカメラを使っているか、iPhone が熱くなっていることがあります。少し待つか、ほかのアプリを閉じてからもう一度開いてください。</p>
-            </details>
-            <details class="faq-item">
-                <summary>RAW も一緒に保存したのに、RAW が付かなかった写真があります。</summary>
-                <p>RAW を取り込めなかったときや、そのカメラが処理なしの撮影に対応していないときは、標準の処理で保存し、その旨をお知らせします。</p>
-            </details>
-        </div>
-
-        <div lang="en">
-            <details class="faq-item">
-                <summary>Where are my photos saved?</summary>
-                <p>They are saved to the iPhone Photos app. Bright Cam does not keep a separate copy, and it does not send your photos or location anywhere.</p>
-            </details>
-            <details class="faq-item">
-                <summary>What can I use for free?</summary>
-                <p>The Natural and Landscape finishes, Simple shooting, unprocessed shooting, all four guides, location recording, and opening from the Lock Screen, Control Center, Action button and Camera Control are free. The Portrait and Vivid finishes, Manual, Also save RAW and Compare after shooting are paid.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Does my purchase carry over to a new iPhone?</summary>
-                <p>Open Bright Cam on the new iPhone with the same Apple ID and tap Restore Purchases in Settings. You do not have to pay again.</p>
-            </details>
-            <details class="faq-item">
-                <summary>I see "Camera Unavailable" or similar and can't shoot.</summary>
-                <p>If you see "Camera Access Is Off", tap Open Settings and allow camera access. If you see "Saving to Photos Is Off", tap Open Settings and allow adding to Photos. If you see "Camera Unavailable", another app may be using the camera, or your iPhone may be hot. Wait a moment or close the other app, then open Bright Cam again.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Some photos have no RAW even though I turned on Also save RAW.</summary>
-                <p>When the RAW data could not be captured, or the camera does not support unprocessed shooting, the photo is saved with standard processing and Bright Cam tells you.</p>
-            </details>
-        </div>
-    </div>
-
-    <!-- お問い合わせ / Contact -->
-    <div class="card" id="contact">
-        <h2 lang="ja">お問い合わせ</h2>
-        <h2 lang="en">Contact</h2>
-        <p lang="ja">サポートとプライバシーポリシーは、「このアプリについて」のリンクから開けます。</p>
-        <p lang="en">You can open Support and the Privacy Policy from the links in About This App.</p>
-        <ul lang="ja">
-            <li>サポート: <a href="https://regenbogen-dev.github.io/BrightCamApp/">https://regenbogen-dev.github.io/BrightCamApp/</a></li>
-            <li>プライバシーポリシー: <a href="https://regenbogen-dev.github.io/BrightCamApp/privacy.html">https://regenbogen-dev.github.io/BrightCamApp/privacy.html</a></li>
-        </ul>
-        <ul lang="en">
-            <li>Support: <a href="https://regenbogen-dev.github.io/BrightCamApp/">https://regenbogen-dev.github.io/BrightCamApp/</a></li>
-            <li>Privacy Policy: <a href="https://regenbogen-dev.github.io/BrightCamApp/privacy.html">https://regenbogen-dev.github.io/BrightCamApp/privacy.html</a></li>
-        </ul>
-        <a class="contact-link" href="mailto:regenbogen.dev@gmail.com" lang="ja">メールで問い合わせ（regenbogen.dev@gmail.com）</a>
-        <a class="contact-link" href="mailto:regenbogen.dev@gmail.com" lang="en">Contact via Email (regenbogen.dev@gmail.com)</a>
-    </div>
-
-    <!-- ライセンス / Licenses -->
-    <div class="card">
-        <h2 lang="ja">ライセンス</h2>
-        <h2 lang="en">Licenses</h2>
-        <p lang="ja">Bright Cam はサードパーティのライブラリ・フォント・素材を使っていません。</p>
-        <p lang="en">Bright Cam does not use any third-party libraries, fonts or assets.</p>
-    </div>
-
+<div lang="ja">
+<div class="card"><p>Bright Cam は、独自の画像処理と被写体に合わせた補正で、撮った瞬間から鮮やかで自然な写真に仕上げるカメラです。</p>
+<p>被写体の判定は iPhone の中だけで行い、写真や情報を外に送りません。「処理なし」では、プリセットも被写体別の処理もかけず、RAW を控えめに現像します。ノイズ消しはごく弱く、レンズの歪み補正はします。</p></div>
+<div class="card" id="ja-g0">
+<h2>はじめに</h2>
+<section class="item">
+<h3>1. 撮影画面を開く</h3>
+<p>Bright Cam を開くと、すぐに撮影画面になります。</p>
+<figure class="figure"><img src="images/guide-camera-ja.jpg" alt="撮影画面の見本。下に、仕上げの札、倍率のボタン、シャッター、直前の写真、前面と背面の切り替えのボタンが並んでいます。" loading="lazy"></figure>
+<p class="note">図の丸の番号は、下の箇条書きの番号に対応します。</p>
+<ol>
+<li>シャッターの上の札が、今の仕上げ（例：おまかせ・Landscape 90%）です。押すと操作パネルが開きます。</li>
+<li>丸い倍率ボタンで、0.5・1・3 などのレンズへなめらかに動きます。</li>
+<li>大きな丸いシャッター（または音量ボタン）で撮ります。写真は「写真」アプリに自動で保存されます。</li>
+<li>左下の小さな写真をタップすると、「写真」アプリが開きます。</li>
+<li>右下のボタンで、前面カメラと背面カメラを切り替えます。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>Bright Cam を開くと、すぐに撮影画面になります。映像は写真と同じ範囲（縦横比 3:4）で表示するので、画面に見えているとおりに写ります。初めてのときは、カメラと「写真」への追加の許可をお願いします。</p>
+</details>
+</section>
+<section class="item">
+<h3>2. プリセットを選ぶ</h3>
+<p>シャッターの上の札を押して操作パネルを開き、仕上げを選びます。</p>
+<figure class="figure"><img src="images/guide-panel-ja.jpg" alt="操作パネルを開いた撮影画面の見本。モードの切り替え、プリセットの列、強さのスライダーが出ています。" loading="lazy"></figure>
+<p class="note">図の丸の番号は、下の箇条書きの番号に対応します。</p>
+<ol>
+<li>札を押すと、操作パネルが開きます（もう一度押すと閉じます）。</li>
+<li>「おまかせ」（初めの設定）か、プリセット（Vivid・Natural など）、「処理なし」を選びます。</li>
+<li>プリセットの強さは、スライダー（0〜100%）で変えられます。</li>
+<li>迷ったら、初めの設定の「おまかせ」で大丈夫です。場面に合わせて自動で選びます。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>シャッターの上にある、今の設定の札（例：「おまかせ・Landscape 90%」「Vivid 90%」）を押して操作パネルを開き、「おまかせ」（初めの設定）か、プリセット（Vivid・Natural など）、「処理なし」を選びます。プリセットの強さは、スライダー（0〜100%）で変えられます。もう一度札を押すと閉じます。迷ったら、初めの設定の「おまかせ」で大丈夫です。場面に合わせて自動で選びます。</p>
+</details>
+</section>
+<section class="item">
+<h3>3. シャッターを押す</h3>
+<p>大きな丸いシャッターか、音量ボタンで撮ります。</p>
+<ol>
+<li>撮った写真は、自動で「写真」アプリに保存されます。</li>
+</ol>
+</section>
+</div>
+<div class="card" id="ja-g1">
+<h2>撮る</h2>
+<section class="item">
+<h3>倍率</h3>
+<p>撮影画面の下の丸いボタンで、レンズの倍率へなめらかに動かせます。</p>
+<ol>
+<li>ボタンは、その iPhone のレンズの倍率（0.5・1・2・3 など）です。選んでいるボタンには、いまの倍率が琥珀色で出ます。</li>
+<li>ボタンを長押しするか横になぞる、または画面をピンチすると、ダイヤルが出て倍率を細かく変えられます。</li>
+<li>前面カメラは 1×〜2×です。</li>
+<li>VoiceOver では、「0.1倍上げる／下げる」で細かく合わせられます。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>撮影画面の下（シャッターの上）に、倍率の丸いボタンがいつも出ています。ボタンはその iPhone のレンズの倍率（0.5・1・2・3 など）で、押すとその倍率へなめらかに動きます。選んでいるボタンには、いまの倍率（1.4× など）が琥珀色で出ます。ボタンを長押しするか横になぞると、弧状に目盛りが並ぶダイヤルが下から出て、指の動きに合わせて倍率がなめらかに変わります。指を離して少したつと、ボタンに戻ります。画面をピンチしてもダイヤルが出て、同じように変えられます。超広角のある iPhone では 0.5× から、望遠の倍率の2倍まで使えます（その iPhone にない範囲は出ません）。前面カメラは 1×〜2×です。カメラコントロールのある iPhone では、カメラコントロールからも倍率を変えられます。VoiceOver では、倍率を調整する操作でボタンの倍率どうしを動き、「0.1倍上げる／下げる」で細かく合わせられます。</p>
+</details>
+</section>
+<section class="item">
+<h3>前面カメラと背面カメラ</h3>
+<p>右下のボタンで、前面カメラと背面カメラを切り替えます。</p>
+<ol>
+<li>最後に使った向きは、次に開くときも使われます（ロック画面からの撮影も同じです）。</li>
+<li>前面カメラでは、倍率は 1×〜2×で、手動のピント合わせは出ません。</li>
+<li>画面は鏡のように映りますが、保存される写真は実際の向きで残ります。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>撮影画面の右下のボタンで、前面カメラと背面カメラを切り替えます。最後に使った向きは、次に開くときも使われます（ロック画面からの撮影も同じです）。前面カメラでは、倍率は 1×〜2×で、手動のピント合わせは出ません。画面のプレビューは鏡のように映りますが、保存される写真は鏡像にせず、実際の向きで残ります。前面カメラが処理なしの撮影に対応していないときは、標準の処理で保存し、その旨をお知らせします。</p>
+</details>
+</section>
+<section class="item">
+<h3>横向きで使う</h3>
+<p>iPhone を横に構えると、ボタンと操作パネルが横向きに回ります。</p>
+<ol>
+<li>撮影画面は縦のまま固定です。左右どちらの横向きにも対応します。</li>
+<li>設定・使い方・購入の画面は、iPhone を横にすると画面ごと横向きで表示されます。</li>
+</ol>
+</section>
+<section class="item">
+<h3>補助表示（4つ）</h3>
+<p>グリッド・水平器・ヒストグラム・白飛びの警告を、撮影画面に重ねられます。</p>
+<figure class="figure"><img src="images/guide-guides-ja.jpg" alt="補助表示を全部オンにした撮影画面の見本。ヒストグラム、水平器、白飛びの警告、グリッドが重なっています。" loading="lazy"></figure>
+<p class="note">図の丸の番号は、下の箇条書きの番号に対応します。</p>
+<ol>
+<li>ヒストグラム：赤・緑・青の明るさの分布です（左が暗く、右が明るい）。右端の琥珀色の印は白飛びです。</li>
+<li>水平器：水平から1度以内になると、琥珀色に変わります。</li>
+<li>白飛びの警告：明るすぎて白くつぶれる部分に、赤い縞模様を出します。</li>
+<li>グリッド：構図を整える補助線です。</li>
+<li>「設定」の「撮影画面の補助表示」で、それぞれオンとオフを切り替えます。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>撮影画面に、グリッド・水平器・ヒストグラム・白飛びの警告を重ねられます。ヒストグラムは、赤・緑・青それぞれの強さの分布を重ねて表示します（左が暗い、右が明るい。重なったところは混ざった色になり、3色が重なると白になります。右端の琥珀色の印は白飛び）。水平器は、水平から1度以内になると琥珀色に変わります。白飛びの警告は、明るすぎて白くつぶれる部分に赤い縞模様を出します（プレビューの映像で判定する目安です）。「設定」の「撮影画面の補助表示」で、それぞれオンとオフを切り替えます。</p>
+</details>
+</section>
+<section class="item">
+<h3>直前の写真</h3>
+<p>左下の小さな写真をタップすると、「写真」アプリが開きます。</p>
+<ol>
+<li>直前に撮った写真は、ライブラリの一番下にあります。</li>
+<li>保存がまだ終わっていないときは、回る印が出て、保存が終わってから開きます。</li>
+<li>拡大や共有は、「写真」アプリで行います。長押しすると、見比べを共有できます。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>撮影画面の左下の小さな写真をタップすると、標準の「写真」アプリが開きます。直前に撮った写真は、ライブラリの一番下にあります。撮った直後で保存がまだ終わっていないときは、小さな写真の上に回る印が出て、保存が終わってから開きます（先に開くと、仕上げが遅くなるため）。拡大や共有は、「写真」アプリで行います。この小さな写真を長押しすると、見比べを共有できます（「見比べを共有」を参照）。</p>
+</details>
+</section>
+<section class="item">
+<h3>解像度と HDR</h3>
+<p>「設定」で、解像度（標準 24MP／最高解像度）と HDR の保存を選べます。</p>
+<ol>
+<li>解像度は、標準（初めの設定）か、その iPhone で使える最大（48MP など）です。次の撮影から変わります。</li>
+<li>「HDR で保存」（初めはオン）にすると、明るい部分の輝きを保って保存します。HDR 対応の画面の「写真」アプリで輝いて見えます。</li>
+<li>オフにすると、通常の写真（SDR）だけを保存します。「処理なし」は、設定にかかわらず HDR なしです。</li>
+<li>「保存の形」は、HEIC（10bit）と JPEG（8bit）から選べます。最高解像度や HDR のときは、保存に少し時間がかかります。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>「設定」の「解像度」は、標準（24MP。初めの設定）と、最高解像度（その iPhone で使える最大。48MP など）から選べます。次の撮影から画素数が変わります。機種や倍率によっては 24MP／12MP になります。「HDR で保存」（初めはオン）にすると、明るい部分の輝きを保った HDR の写真（10bit・Display P3 の HEIC に gain map つき）で保存し、HDR 対応の画面の「写真」アプリで明るい部分が輝いて見えます。オフにすると、通常の写真（SDR）だけを保存します。「処理なし」は、設定にかかわらず HDR なしで保存します。HDR にできないときも、通常の写真で保存します。「保存の形」は、HEIC（10bit）と JPEG（8bit）から選べます。最高解像度や HDR のときは、保存に少し時間がかかります。</p>
+</details>
+</section>
+<section class="item">
+<h3>手振れ補正</h3>
+<p>「設定」の「手振れ補正」（初めはオン）で、手振れに強い撮り方を選べます。</p>
+<ol>
+<li>オンのとき、暗い場所や室内では複数枚を合成して撮るので、保存まで少し時間がかかることがあります。</li>
+<li>レンズの光学式の手振れ補正は、いつも効いています。</li>
+<li>「処理なし」の写真は、1枚で撮ります。</li>
+<li>ロック画面から撮るときも、同じ設定です。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>「設定」の「手振れ補正」（初めはオン）で、写真の手振れを抑える撮り方のオン・オフを選べます。オンのとき、写真は手振れに強い撮り方（複数枚を合成する撮り方。レンズの光学式の手振れ補正は、いつも効いています）で撮ります。室内の照明の下や暗い場所では、複数枚を合わせて髪・服の質感まで残す撮り方（暗いほど手振れにもいちばん強い撮り方）にするため、保存まで少し時間がかかることがあります。オフにしても、通常の画質の撮り方で撮ります。撮影画面の映像は、手振れ補正をかけずに写真と同じ範囲を映すので、画面に見えているとおりに写ります。「処理なし」の写真は、1枚で撮ります。ロック画面から撮るときも、同じ設定です。</p>
+</details>
+</section>
+</div>
+<div class="card" id="ja-g2">
+<h2>仕上がり</h2>
+<section class="item">
+<h3>プリセット（6つ）と強さ</h3>
+<p>6つのプリセットから選び、強さ（0〜100%）で効き具合を変えます。</p>
+<ol>
+<li>Vivid（無料）は明るく華やかな色、Natural（無料）は自然な色です。</li>
+<li>Premium は深みのある階調、Clear は透明感、Landscape は深く澄んだ風景、Portrait は肌をなめらかに（すべて有料）。</li>
+<li>人物が写っていれば肌を色白にします。「美白」のスライダー（初めは30）で調整します。</li>
+<li>強さは、プリセットごとに覚えます。0% は iPhone の標準の処理とほぼ同じです。</li>
+<li>プレビューは保存する写真と同じ処理なので、撮る前に仕上がりが分かります。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>撮るときの仕上がりを、6つのプリセットから選べます。Vivid（無料）は、明るく暖かみのある華やかな色で、人・花・料理・街も映え、6つの中でいちばん鮮やかです。Natural（無料）は、色をほぼそのままに、暗いところと白飛びを整え、ノイズを抑えます。Premium（有料）は、深みのある階調と立体感。Clear（有料）は、透明感と明るさで、くすみを取ります。Landscape（有料）は、寒色寄りで少し暗めに深く、霞を取ってくっきり澄んだ写りで、空・山・海・緑に向きます。Portrait（有料）は、肌の色を守り、ほんのり暖かく明るく、肌をなめらかに。どのプリセットでも、人物が写っていれば肌を色白に仕上げます。色白の度合いは、強さとは別の「美白」のスライダー（0〜100。初めは30。0で元の肌の明るさのまま）で決め、プリセットごとに覚えます。プリセット名は、日本語の画面でも英語のままで、名前の下に短い説明が出ます。有料のプリセットには鍵のしるしと小さな「試せる」の表示が付き、未購入でも押すと、購入せずに映像で試せます（くわしくは「有料のプリセットを試す」）。並びは名前の札だけで、見本の絵は出ません（選ぶと、カメラの映像にすぐ反映されます）。どのプリセットにも強さ（0〜100%）があり、プリセットごとに別々に覚えます（初めの値は Vivid 90%・Natural 75%・Premium 90%・Clear 90%・Landscape 90%・Portrait 75%）。0% は iPhone の標準の処理の写真とほぼ同じです。強さを動かすと、画面にも撮る写真にも、すぐ同じ強さで効きます。操作パネルの下の段の「強さ・美白・明るさ」（それぞれ今の値が出ます）を押すと、その1本のスライダーが出ます（処理なしでは明るさだけ）。判定した被写体は「シンプル・マニュアル」の横に出ます。強さ・美白・明るさのスライダーを指で動かしている間は、パネルの背景とほかの項目が消えて、映像全体を見ながら調整できます。プレビューは、保存する写真と同じ画像処理で仕上げて表示するので、撮る前に仕上がりが分かり、保存した写真とほぼ同じ見た目になります。</p>
+</details>
+</section>
+<section class="item">
+<h3>おまかせ（場面に合わせる）</h3>
+<p>場面に合わせて、プリセットを自動で選びます。無料で、初めの設定です。</p>
+<ol>
+<li>人物が中心なら Portrait、空・海・山・植物の風景なら Landscape、料理・夕景・街なら Vivid を選びます。</li>
+<li>場面を向けて約2〜3秒、同じ判定が続いたときだけ切り替えるので、ちらつきません。</li>
+<li>撮る写真は、シャッターを押したときに画面に出ていたプリセットで仕上がります。</li>
+<li>未購入のときは、Portrait の代わりに Natural、Landscape の代わりに Vivid で撮ります。</li>
+<li>「処理なし」とマニュアルでは、おまかせは働きません。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>場面に合わせて、プリセットを自動で選びます。無料で、初めの設定です（操作パネルのプリセットの列の先頭にあります）。プレビューの場面（空・海・山・植物・人物・料理・夕景・建物）を iPhone の中だけで判定し、次の表のとおりに選びます。人物が中心なら Portrait。空・海・山・植物が中心の風景なら Landscape（寒色寄りで深く澄んだ写り）。料理・夕景・街なら Vivid（明るく暖かい華やかな色）。判定が弱いときや、いろいろ混ざった場面は Vivid です。Premium・Clear・Natural は、おまかせでは選びません（自分で選べます）。場面を向けて約2〜3秒、同じ判定が続いたときだけ切り替え、境目では今のプリセットを少し優先するので、ちらつきません。撮る写真は、シャッターを押したときに画面に出ていたプリセットで仕上がります。札と操作パネルには「おまかせ・Landscape 90%」のように、今使っているプリセットと強さが出ます。強さのスライダーを動かすと、今使っているプリセットの強さが変わります（プリセットごとに覚えます）。購入していないときは、Portrait の代わりに Natural、Landscape の代わりに Vivid で撮り、映像の上に「Landscape ならもっと深く」のような小さな案内が出ます（押すと購入画面。×で閉じられ、出しすぎません）。購入済みやロック画面からの撮影では、案内は出ません。「処理なし」とマニュアルでは、おまかせは働きません（マニュアルから戻ると、おまかせに戻ります）。カメラコントロールのプリセットの並びの先頭にも、おまかせがあります。</p>
+</details>
+</section>
+<section class="item">
+<h3>被写体に合わせた処理（自動）</h3>
+<p>空・海・植物・人物・建物・料理・夕景を判定して、合う補正を自動でかけます。</p>
+<ol>
+<li>判定は iPhone の中だけで行い、写真や情報を外に送りません。</li>
+<li>たとえば、空の青を深く、植物の緑を鮮やかに、肌は色を守ってなめらかにします。</li>
+<li>強く効いている被写体（最大3つ）は、操作パネルを開くとアイコンと名前で出ます。</li>
+<li>仕上がりが気になるときは、強さを下げるか、Natural や処理なしで撮ってください。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>画面の中の空・海・植物・人物（肌）・建物・料理・夕景を、iPhone の中だけで判定し、それぞれに合う補正を自動でかけます（写真や情報を外に送りません）。たとえば、空の青を深く、植物の緑を鮮やかに、肌は色を守ってなめらかに。強く効いている被写体（最大3つ）は、操作パネルを開くとアイコンと名前で出ます（まだ判定できていないときは「被写体を自動で判定します」と出ます）。判定は少しずつ切り替わり、ちらつきません。人物の肌は、どのプリセットでも色を守ります。仕上がりが気になるときは、強さを下げるか、Natural や処理なしで撮ってください。</p>
+</details>
+</section>
+<section class="item">
+<h3>主役の光・色の対比・HDR の輝き</h3>
+<p>彩度を上げすぎずに、目を引く写りにします。無料です。</p>
+<ol>
+<li>主役の光：人・花・料理など主役を少し明るく、周りを少し暗くします。</li>
+<li>色の対比：主役をほんのり暖かく、背景を少し寒色寄りにします（肌の色は暖めません）。</li>
+<li>HDR の輝き：空・光・水面の反射などの明るい部分を、HDR 対応の画面でより輝くように保存します（iOS 26 以降）。</li>
+<li>プリセットの強さに比例して効き、強さ 0% では働きません。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>彩度を上げすぎずに、目を引く写りにします（プリセットの強さに比例して効き、強さ 0% では働きません。無料です）。主役の光は、人・花・料理など画面の主役を少し明るく、周りを少し暗くして、浮き上がらせます。色の対比は、主役をほんのり暖かく、背景を少し寒色寄りにします（人物の肌の色は暖めず、色味を守ります）。空・海・山・夕景だけの風景や、主役がはっきりしない場面、画面いっぱいの被写体では働きません（主役は、iPhone が前景として切り抜いた人・物と、人物の切り抜きから決めます。人・食べ物・花などの場面でうまく切り抜けないときだけ、注目される場所で代わりにします）。この2つは、撮影画面のプレビューにも保存する写真にも同じようにかかります（ただし低電力モードや iPhone が熱いときは、プレビューには出ません。保存する写真には出ます）。HDR の輝きは、「設定」の「HDR で保存」がオンのとき、空・光・水面の反射などの明るい部分だけを、HDR 対応の画面でより輝くように保存します（HDR 対応の画面の「写真」アプリで見えます。普通の画面では今までと同じ見た目で、撮影画面のプレビューにも出ません。iOS 26 以降）。中間〜暗い部分と肌には足しません。最高解像度（24MP を超える写真。48MP など）では、HDR の輝きは働きません。3つとも Vivid がいちばん強く、Natural と Premium は控えめです。</p>
+</details>
+</section>
+<section class="item">
+<h3>iPhone 標準と見比べる</h3>
+<p>映像を長押しすると、そのあいだだけ iPhone 標準の写りになります。</p>
+<figure class="figure"><img src="images/guide-compare-ja.jpg" alt="映像を長押ししている撮影画面の見本。「iPhone 標準」の札が出て、プリセットをかけない写りになっています。" loading="lazy"></figure>
+<p class="note">図の丸の番号は、下の箇条書きの番号に対応します。</p>
+<ol>
+<li>撮影画面の映像を長押しします（操作パネルが開いていても使えます）。</li>
+<li>押しているあいだ、映像の下のほうに「iPhone 標準」と出て、プリセットをかけない写りになります。</li>
+<li>指を離すと、選んでいるプリセットの写りに戻ります。</li>
+<li>短くタップしたときは、いつもどおりピントと明るさが合います。処理なしのときは見比べはありません。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>撮影画面の映像を長押ししているあいだ、プリセットをかけない iPhone 標準の写りに切り替わり、映像の下のほうに「iPhone 標準」と出ます。指を離すと、選んでいるプリセットの写りに戻ります。どれだけ鮮やかになっているかを、その場で見比べられます。短くタップしたときは、いつもどおりピントと明るさが合います。操作パネルを開いたままでも、映像を長押しするとパネルが消えて見比べられます。見比べている途中にシャッターを押しても、選んでいるプリセットで保存します。初めのうちは、映像の下のほうに「長押しで iPhone 標準と見比べ」と案内が出ます（一度見比べると消えます）。処理なしのときは見比べはありません。</p>
+</details>
+</section>
+<section class="item">
+<h3>処理なしの撮影</h3>
+<p>「処理なし」は、RAW を控えめに現像した、自然なままの写りです。</p>
+<ol>
+<li>プリセットも被写体別の処理も、複数枚の合成、シャープ、局所的なトーン補正もかけません。</li>
+<li>仕上げを自分で決めたいとき、あとで編集アプリで仕上げたいときに向いています。</li>
+<li>強さの調整はなく、HDR なしの通常の写真で保存します。</li>
+<li>RAW も一緒に保存がオフのとき、プリセットは RAW を撮らないので、撮影はすばやく終わります。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>「処理なし」を選ぶと、Bayer RAW を撮って控えめに現像します。プリセットの処理も被写体別の処理も、複数枚の合成、シャープ、局所的なトーン補正もかけません。RAW は物理のレンズ全体を撮るので、選んだ倍率に合わせて、現像のあとに中央を切り抜きます。プリセットでは、RAW も一緒に保存がオフなら RAW を撮らないので、撮影がすばやく終わります。処理なしでは、プリセットの強さも被写体別の処理もありません。HDR なしの通常の写真で保存します。仕上げを自分で決めたいときや、あとで編集アプリで好みに仕上げたいとき、自然なままの写りを残したいときに向いています。</p>
+</details>
+</section>
+<section class="item">
+<h3>シンプルとマニュアル</h3>
+<p>操作パネルで、「シンプル」と「マニュアル（有料）」を切り替えます。</p>
+<ol>
+<li>「シンプル」では、スライダーで強さ・美白・明るさを調整します。ピントと露出は自動です。</li>
+<li>「マニュアル」では、プリセットの代わりに、現像の10項目とシャッター速度が使えます。</li>
+<li>画面をタップするとその場所にピントと明るさが合い、人の顔が映ると黄色い枠で顔に合わせ続けます。</li>
+<li>操作パネルが開いているときは、パネルの外をタップするとパネルが閉じます。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>モードと明るさは、シャッターの上の札（今の設定が出ています）で開く操作パネルで切り替えます。札には、「Vivid 90%」のようにプリセットと強さ、「マニュアル」、「処理なし」が出ます。「シンプル」では、スライダーで強さ・美白・明るさを調整できます。「マニュアル」（有料）では、プリセットの並びと強さは出ず、仕上がりは iPhone 標準の写真に現像の10項目だけを重ねたものになります（プリセットも被写体別の処理もかけません）。明るさのスライダーの代わりに、現像の10項目（次の項目）が出ます。「シンプル」に戻すと、選んでいたプリセットに戻ります。シンプルでは、カメラは自動露出・自動ピントです。マニュアルでは、「撮影」の列でシャッター速度を手で決められます（次の項目。ピントは自動のまま）。人の顔が映ると、標準のカメラと同じように顔に黄色の枠が出て、顔にピントと明るさが合い続けます（複数の人が映ると全員の顔に枠が出て、ピントと明るさは最初にいちばん大きく映っていた顔に合わせ、その顔が映っているあいだは追い続けます）。画面をタップするとその場所にピントと明るさが合い、構図が大きく変わるとまた自動（顔があれば顔）に戻ります。操作パネルが開いているときは、パネルの外（映像や上下の黒い部分）をタップするとパネルが閉じます（このタップではピントは合いません）。</p>
+</details>
+</section>
+</div>
+<div class="card" id="ja-g3">
+<h2>有料の機能</h2>
+<section class="item">
+<h3>有料のプリセットを試す</h3>
+<p>未購入でも、有料のプリセットを自分の映像で試せます。</p>
+<figure class="figure"><img src="images/guide-trial-ja.jpg" alt="有料のプリセットをお試し中の撮影画面の見本。上に「お試し中」の印が出て、プリセットに「試せる」の表示が付き、シャッターに鍵が付いています。" loading="lazy"></figure>
+<p class="note">図の丸の番号は、下の箇条書きの番号に対応します。</p>
+<ol>
+<li>プリセットの列で、鍵と「試せる」が付いたものを押すと、購入画面は開かずに、その仕上げが映像にかかります。</li>
+<li>映像の上寄りに「お試し中」の印が出ます（押すと購入画面）。</li>
+<li>お試し中にシャッターを押すと、撮影はせずに購入画面が開きます（シャッターに小さな鍵が付いています）。</li>
+<li>購入すると、そのプリセットのままで撮れます。お試しは、次に開くときには持ち越しません。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>未購入でも、Premium・Clear・Landscape・Portrait を、自分の映像で試せます。操作パネルのプリセットの列で押すと（鍵と「試せる」の表示が付いています）、購入画面は開かずに、その仕上げが映像にかかります。映像の上寄りに「お試し中・Landscape」の小さな印が出ます（押すと購入画面）。映像を長押しした見比べと、強さのスライダーも使えます。お試し中にシャッター（画面のボタン・音量ボタン・カメラコントロールのどれでも）を押すと、撮影はせずに購入画面が開きます（シャッターに小さな鍵の印が付いています）。購入すると、そのプリセットのままで撮れます（購入しても自動では撮りません）。購入せずに閉じると、お試しのままです。お試しは次に開くときには持ち越さず、お試しの前の仕上げに戻ります。マニュアルと「RAW も一緒に保存」は試せません（押すと購入画面）。ロック画面からの撮影では、お試しはありません。おまかせは、未購入では有料のプリセットを選びません（案内を押すと購入画面）。</p>
+</details>
+</section>
+<section class="item">
+<h3>自分のプリセット（有料）</h3>
+<p>いまの写りに名前をつけて、10個まで保存できます。</p>
+<figure class="figure"><img src="images/guide-custom-ja.jpg" alt="操作パネルの下に「自分のプリセットとして保存」のボタンが出ている撮影画面の見本。" loading="lazy"></figure>
+<p class="note">図の丸の番号は、下の箇条書きの番号に対応します。</p>
+<ol>
+<li>操作パネルを開いて「自分のプリセットとして保存」を押し、名前（20文字まで）を決めます。</li>
+<li>保存したものは、プリセットの列の6つのあとに並びます。選ぶと、保存したときと同じ写りになります。</li>
+<li>名前の変更・削除・並べ替えは、「設定」の「自分のプリセット」で行います。</li>
+<li>強さは保存した値で固定です。未購入では、保存のボタンに鍵が付き、押すと購入画面が開きます。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>いまの写りに名前をつけて、「自分のプリセット」として10個まで保存できます。保存するには、操作パネルを開いて「自分のプリセットとして保存」を押し、名前（20文字まで）を決めます。シンプルでは、いまのプリセット・強さ・美白を、マニュアルでは現像の10項目（シャッター速度は含みません）を、そのまま覚えます（処理なしでは保存できません。ボタンは薄くなって押せません）。保存したものは、プリセットの列の6つのあとに並び、選ぶと保存したときと同じ写りになります。強さは保存した値で固定です（スライダーは出ません）。名前の変更・削除・並べ替えは、「設定」の「自分のプリセット」で行います（削除は確認が出ます）。10個を超えて保存しようとすると、設定で削除するようにお知らせします。購入済みなら、カメラコントロールの並びとロック画面からの撮影でも使えます。未購入では、保存のボタンに鍵が付き、押すと購入画面が開きます。購入が取り消されたときも、保存したものは消えず、鍵がかかります。</p>
+</details>
+</section>
+<section class="item">
+<h3>現像（マニュアル・有料）</h3>
+<p>マニュアルでは、現像の10項目で、明るさや色を整えます。</p>
+<figure class="figure"><img src="images/guide-manual-ja.jpg" alt="マニュアルの操作パネルの見本。モードの切り替え、撮影と現像の切り替え、現像の項目の列、スライダーが出ています。" loading="lazy"></figure>
+<p class="note">図の丸の番号は、下の箇条書きの番号に対応します。</p>
+<ol>
+<li>「シンプル」と「マニュアル」を切り替えます。マニュアルは有料です。</li>
+<li>「撮影」と「現像」を切り替えます。「現像」で、現像の10項目が出ます。</li>
+<li>露出・コントラスト・ハイライト・シャドウ・白レベル・黒レベル・色温度・色かぶり・自然な彩度・彩度から選び、1本のスライダーで整えます。</li>
+<li>戻すボタン（↺）でその項目だけが0に戻り、列の左端の「すべて戻す」で全部が戻ります。</li>
+<li>列の最後の「美白」（0〜100）は、写っている人物の肌だけを色白にします。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>マニュアル（有料）にすると、操作パネルに現像の10項目が出ます。写真の明るさや色を、露出・コントラスト・ハイライト・シャドウ・白レベル・黒レベル・色温度・色かぶり・自然な彩度・彩度の10項目で整えられます。列の最後の「美白」（0〜100）は、写っている人物の肌だけを色白にします（右に動かすほど白く、0で元のまま。肌のほかの場所は変わりません）。列（横にスクロールできます）から項目を選ぶと、その1項目のスライダーが出ます。値が0でない項目は、列の印の代わりに値（「+40」など）が出ます。スライダーは真ん中が0で、右にも左にも動かせます（露出は±2、ほかは−100〜+100。美白だけは左端が0で、0〜100）。スライダーの右端の戻すボタン（↺）を押すと、その項目だけが0に戻ります（右の数字を押しても戻ります）。項目の列の左端の「すべて戻す」で10項目と美白が全部0に戻ります。操作パネルを閉じているときも、映像の下の黒い部分の札の横に、0でない項目と値（「シャドウ +40」など）が並びます。項目を押すとその項目を選んだ状態でパネルが開き、右の×を押すとその項目だけが0に戻ります。横持ちでは、項目名と値だけの小さな札になります（押すとパネルが開きます。長押しのメニューからも0に戻せます）。スライダーに触れている間は、パネルの背景とほかの項目が消えて、映像が見やすくなります。動かしている間は撮影画面にそのまま反映され、指を離すと保存されます。iPhone 標準の写真に重なり（プリセットは使いません）、プレビューにも撮った写真にも同じ値で効きます。「シンプル」に切り替えているときや、購入していないときは効きません。値は覚えているので、マニュアルに戻すとそのまま使えます。</p>
+</details>
+</section>
+<section class="item">
+<h3>シャッター速度（マニュアル・有料）</h3>
+<p>マニュアルの「撮影」で、シャッター速度（1/8000 秒〜1 秒）を手で決めます。</p>
+<ol>
+<li>操作パネルの「撮影」を選ぶと、スライダーが出ます。右ほど遅く、左ほど速くなります。</li>
+<li>速くすると動くものが止まり、遅くすると流れて写ります（暗い場所では手振れに注意）。</li>
+<li>ISO は、明るさが保たれるように自動で合わせます。f値は、レンズの絞りが固定のため変えられません。</li>
+<li>右の戻すボタン（↺）で「自動」に戻ります。</li>
+<li>室内の LED・蛍光灯の下で横縞が出るときは、東日本は 1/100 か 1/50、西日本は 1/120 か 1/60 にします。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>マニュアルの操作パネルで、「シンプル・マニュアル」の横にある「撮影」を選ぶと、シャッター速度のスライダーが出ます（「現像」を選ぶと現像の10項目に戻ります）。スライダーを右へ動かすほど遅く（最長 1 秒）、左へ動かすほど速く（最短 1/8000 秒）なり、ほぼ1段ずつ変わります。室内の照明（LED・蛍光灯）の下で速くすると、照明の明滅で横縞が流れることがあります。そのときは、東日本では 1/100 か 1/50、西日本では 1/120 か 1/60 にすると縞が出ません。使える範囲は iPhone の機種とレンズで変わります。ISO は、明るさが保たれるように自動で合わせます（シャッター優先）。速くすると動くものが止まって写り、遅くすると動くものが流れて写ります（暗い場所では手振れに注意してください）。右の戻すボタン（↺）で「自動」に戻ります。手で決めているあいだは、撮影画面の札に「マニュアル 1/30」のように速度が出ます。シンプルに戻すと自動露出に戻り、マニュアルに戻すと同じ速度でまた撮れます。f値は、iPhone のレンズの絞りが固定のため変えられません。</p>
+</details>
+</section>
+<section class="item">
+<h3>RAW も一緒に保存（有料）</h3>
+<p>RAW（DNG）も一緒に「写真」アプリに残せます。</p>
+<ol>
+<li>「設定」の「RAW も一緒に保存」をオンにします（有料）。</li>
+<li>RAW は、通常の写真と同じ1枚として、どの撮り方でも残ります。</li>
+<li>Pro の機種は ProRAW で写りはほぼ変わらず、ほかの機種は普通の RAW でプリセットの画質が下がり（12MP になる機種もあります）、レンズの切り替わりも少しぎこちなくなります。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>「設定」の「RAW も一緒に保存」をオンにすると、どの撮り方（おまかせ・プリセット・自分のプリセット・マニュアル・処理なし）でも、RAW（DNG）が通常の写真と同じ1枚として「写真」アプリに残ります。Pro の機種は Apple ProRAW を使い、プリセットの写りはほぼ変わりません（撮影時の人物の領域は使わず、画面からの判定で処理します）。それ以外の機種は普通の RAW（Bayer RAW）を使うので、プリセットの写真は複数枚の合成を使わず画質が下がり（機種によっては 12MP になります）、物理のレンズを使うので、レンズの切り替わりのなめらかさも少し下がります。どちらも保存に時間がかかり、ファイルが大きくなります。ロック画面からの撮影では、処理なしのときだけ RAW が付きます。DNG は、倍率に合わせた切り抜きはせず、そのレンズ全体のままです。「保存の形」では、仕上げた写真を HEIC と JPEG から選べます。</p>
+</details>
+</section>
+<section class="item">
+<h3>購入と復元</h3>
+<p>有料の機能は、一度の購入でずっと使えます。広告もサブスクもありません。</p>
+<ol>
+<li>有料：Premium・Clear・Landscape・Portrait、マニュアル、RAW も一緒に保存、自分のプリセット。</li>
+<li>有料のプリセットは、購入前でも映像で試せます（撮るには購入が必要です）。</li>
+<li>機種変更や再インストールのあとは、「設定」の「購入を復元」を押します。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>有料の機能（プリセット Premium・Clear・Landscape・Portrait、マニュアル、RAW も一緒に保存、自分のプリセット）は、一度の購入でずっと使えます。広告はなく、サブスクリプション（毎月・毎年の支払い）もありません。有料のプリセットは、購入前でも映像で試せます（撮影には購入が必要です）。マニュアル・「RAW も一緒に保存」・自分のプリセットの保存を押すと購入画面が出て、閉じたあとも、元のままです。機種変更や再インストールのあとは、「設定」の「購入を復元」を押すと戻ります。</p>
+</details>
+</section>
+</div>
+<div class="card" id="ja-g4">
+<h2>便利な機能</h2>
+<section class="item">
+<h3>見比べを共有</h3>
+<p>撮った直後の写真を、iPhone 標準の写りと並べた1枚の画像にして送れます。</p>
+<figure class="figure wide"><img src="images/guide-share-ja.jpg" alt="見比べを共有で作る画像の見本。左が iPhone 標準、右が仕上げの写りで、右下にアプリ名が入っています。" loading="lazy"></figure>
+<p class="note">図の丸の番号は、下の箇条書きの番号に対応します。</p>
+<ol>
+<li>左が iPhone 標準の写りで、「標準」と入ります。縦の写真は左右に、横の写真は上下に並びます。</li>
+<li>右が仕上げた写りで、仕上げの名前（例：Vivid）が入ります。</li>
+<li>右下には、小さく「Bright Cam」とアプリ名が入ります。</li>
+<li>撮影画面の左下の小さな写真を長押しして、「見比べを共有」を選びます。メッセージや AirDrop などで送れます。</li>
+<li>無料です。「写真」には保存されません（共有メニューの「画像を保存」を選んだときだけ保存されます）。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>撮った直後の写真を、iPhone 標準の写りと並べた1枚の画像にして、メッセージや AirDrop などで送れます。撮影画面の左下の小さな写真（直前の写真）を長押しして、「見比べを共有」を選びます。縦の写真は左右に、横の写真は上下に並び、「標準」と仕上げの名前が入り、右下には小さく「Bright Cam」とアプリ名が入ります。無料です。画像は共有のために一時的に作るだけで、「写真」には保存されません（共有メニューの「画像を保存」を選んだときだけ保存されます）。処理なしで撮った写真と、標準の写真で保存したときは作れません。</p>
+</details>
+</section>
+<section class="item">
+<h3>ロック画面・コントロールセンター・アクションボタンから撮る</h3>
+<p>iPhone をロックしたままでも、Bright Cam で撮れます。</p>
+<ol>
+<li>ロック画面のカメラのボタンから撮れます。</li>
+<li>コントロールセンターに Bright Cam のコントロールを追加すると、そこからも開けます。</li>
+<li>アクションボタンのある iPhone では、「設定」アプリのアクションボタンで Bright Cam のコントロールを選びます。</li>
+<li>ロック中も、選んだ仕上げと強さ、被写体別の処理がかかります。購入済みなら、有料のプリセットも使えます。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>iPhone をロックしたまま、ロック画面のカメラのボタンから Bright Cam で撮れます。コントロールセンターに Bright Cam のコントロールを追加すると、そこからも開けます。アクションボタンのある iPhone では、「設定」アプリのアクションボタンで Bright Cam のコントロールを選ぶと、ボタンを押して開けます。ロック中は、設定・直前の写真・購入の画面は出ません。選んだ仕上げ（おまかせを含む）と強さ、被写体別の処理は、ロック中の撮影にもかかります（おまかせも同じ選び方で動きます。購入の案内は出ません）。購入済みなら、ロック中も有料のプリセットとマニュアルが使え、設定で RAW も一緒に保存をオンにしていれば、処理なしで撮ったときは RAW も残ります。ロック中に「写真」へ直接保存できなかった写真は一時的に預かり、Bright Cam を開いたときに「写真」アプリへ追加します。</p>
+</details>
+</section>
+<section class="item">
+<h3>カメラコントロール（iPhone 16 以降）</h3>
+<p>カメラコントロールを押して撮り、なぞって設定を変えられます。</p>
+<ol>
+<li>押すと撮影します（有料のプリセットをお試し中は、撮影せずに購入画面が開きます）。</li>
+<li>指でなぞって、倍率・明るさ・プリセット・強さを変えられます。</li>
+<li>未購入のときの仕上げは、おまかせ・Vivid・Natural・処理なしの4つです。</li>
+<li>購入後は、おまかせと6つのプリセット、処理なし、自分のプリセットが並びます。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>カメラコントロールのある iPhone では、押して撮影できます（有料のプリセットをお試し中は、撮影せずに購入画面が開きます）。指でなぞって、倍率・明るさ・プリセット・強さを変えられます（倍率は、仮想カメラのときだけ。強さは、処理なしのときは出ません。マニュアルのときは、プリセットと強さは出ません）。未購入のときの仕上げはおまかせ・Vivid・Natural・処理なしの4つで（お試し中になぞると、この中の仕上げに移り、お試しが終わります）、購入後はおまかせと6つのプリセットと処理なしの8つに、自分のプリセットが名前で加わります（先頭がおまかせ）。</p>
+</details>
+</section>
+<section class="item">
+<h3>位置情報</h3>
+<p>「設定」の「位置情報を記録」で、写真に撮った場所を付けられます。</p>
+<ol>
+<li>許可のお願いは、オンにしたときだけです。</li>
+<li>許可していないときは設定画面に案内が出るので、「設定を開く」から許可できます。</li>
+<li>オフのままなら、場所は記録されません。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>「設定」の「位置情報を記録」をオンにすると、写真に撮った場所が付きます。許可のお願いは、オンにしたときだけです。許可をしていないときは設定画面に案内が出るので、「設定を開く」から許可できます。オフのままなら、場所は記録されません。</p>
+</details>
+</section>
+<section class="item">
+<h3>初回の案内</h3>
+<p>初めて開いたとき、撮影画面の上に短い案内が3枚出ます。</p>
+<ol>
+<li>「おまかせ」が場面に合わせて仕上げること。</li>
+<li>映像を長押しすると、標準の写りと見比べられること。</li>
+<li>有料のプリセットは、撮る前に試せること。</li>
+<li>「スキップ」かシャッターで、いつでも閉じられます。もう一度見るには、「使い方」の「案内をもう一度見る」を押します。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>初めて開いたとき（カメラの許可のあと）、撮影画面の上に短い案内が3枚出ます。「おまかせ」が場面に合わせて仕上げること、映像を長押しすると標準の写りと見比べられること、有料のプリセットは撮る前に試せること、の3つです。案内のあいだもカメラは動いていて、「スキップ」かシャッターでいつでも閉じられます。閉じたあとは、次からは出ません。もう一度見たいときは、「設定」の「使い方」を開き、「案内をもう一度見る」を押します（設定が閉じて案内が出ます）。ロック画面からの撮影では出ません。</p>
+</details>
+</section>
+</div>
+<div class="card" id="ja-g5">
+<h2>困ったとき</h2>
+<section class="item">
+<h3>保存に失敗したとき</h3>
+<p>「保存できませんでした」と出ても、写真は消えていません。</p>
+<ol>
+<li>「もう一度保存」を押すと、保存し直せます。</li>
+<li>「写真」への追加が許可されていないときは、設定アプリで許可してから、もう一度保存してください。</li>
+</ol>
+</section>
+<section class="item">
+<h3>シャッター音</h3>
+<p>Bright Cam には、シャッター音を消す設定はありません。</p>
+<ol>
+<li>日本の iPhone では、カメラの音を消すことはできません。</li>
+<li>静かな場所では、周りの人に配慮して撮ってください。</li>
+</ol>
+</section>
+</div>
+<div class="card" id="ja-g6">
+<h2>よくある質問</h2>
+<section class="item">
+<h3>撮った写真はどこに保存されますか？</h3>
+<p>iPhone の「写真」アプリに保存されます。</p>
+<ol>
+<li>Bright Cam の中に別に溜めることはありません。</li>
+<li>写真や位置情報を、Bright Cam が外部に送ることもありません。</li>
+</ol>
+</section>
+<section class="item">
+<h3>どのプリセットを選べばいいですか？</h3>
+<p>迷ったら、初めの設定の「おまかせ」で大丈夫です。場面に合わせて選びます。</p>
+<ol>
+<li>自分で選ぶなら：華やかな色は Vivid、自然な色は Natural、深みのある落ち着いた色は Premium。</li>
+<li>すっきり明るくは Clear、空・山・海の風景を深く澄んで撮るなら Landscape、人物なら Portrait。</li>
+<li>強すぎると感じたときは、強さを下げてください（0% は iPhone の標準の処理とほぼ同じです）。</li>
+</ol>
+</section>
+<section class="item">
+<h3>無料でどこまで使えますか？</h3>
+<p>おまかせ・Vivid・Natural・処理なしなど、基本の撮影は無料です。</p>
+<ol>
+<li>有料：プリセット Premium・Clear・Landscape・Portrait（映像で試すのは無料。撮影が有料）。</li>
+<li>有料：マニュアル（現像の10項目）、RAW も一緒に保存、自分のプリセット（10個まで）。</li>
+<li>無料の機能の一覧は、下の「くわしく」にあります。</li>
+</ol>
+<details>
+<summary>くわしく</summary>
+<p>おまかせ、プリセット Vivid・Natural（強さの調整つき）、処理なし、被写体別の処理、主役の光・色の対比・HDR の輝き、HDR で保存、手振れ補正、解像度（標準 24MP／最高解像度）、倍率のボタンとダイヤル、シンプルの撮影、補助表示4つ、位置情報の記録、見比べの共有画像、ロック画面・コントロールセンター・アクションボタン・カメラコントロールからの起動は無料です。プリセット Premium・Clear・Landscape・Portrait（映像で試すのは無料。撮影が有料）、マニュアル（現像の10項目）、RAW も一緒に保存、自分のプリセット（10個まで）が有料です。</p>
+</details>
+</section>
+<section class="item">
+<h3>機種変更したら、購入は引き継げますか？</h3>
+<p>同じ Apple ID で、新しい iPhone の Bright Cam を開き、「設定」の「購入を復元」を押します。</p>
+<ol>
+<li>もう一度払う必要はありません。</li>
+</ol>
+</section>
+<section class="item">
+<h3>「カメラが使えません」などと出て、撮影できません。</h3>
+<p>出た表示に合わせて、次のことを試してください。</p>
+<ol>
+<li>「カメラの許可がありません」と出たとき：「設定を開く」からカメラの使用を許可してください。</li>
+<li>「「写真」への保存が許可されていません」と出たとき：「設定を開く」から「写真」への追加を許可してください。</li>
+<li>「カメラが使えません」と出たとき：ほかのアプリがカメラを使っているか、iPhone が熱くなっていることがあります。少し待つか、ほかのアプリを閉じてからもう一度開いてください。</li>
+</ol>
+</section>
+<section class="item">
+<h3>RAW も一緒に保存したのに、RAW が付かなかった写真があります。</h3>
+<p>RAW が付かないのは、ロック画面から処理なし以外で撮ったときと、カメラが RAW に対応していないときです。</p>
+<ol>
+<li>RAW を取り込めなかったとき、またはそのカメラが RAW に対応していないときは、処理なしでは標準の処理で、ほかの撮り方では RAW なしで保存し、その旨をお知らせします。</li>
+<li>RAW を付けた保存に失敗したときは、RAW を外して保存し直し（写真は残ります）、一度だけお知らせします。</li>
+<li>「RAW を付けて保存できなかったため、RAW なしで保存しました」と出たときは、写真は保存できています。RAW（DNG）だけが付いていないので、容量に余裕があるか確かめて、もう一度撮ってください。</li>
+</ol>
+</section>
+</div>
+<div class="card" id="ja-contact">
+<h2>お問い合わせ</h2>
+<p>ご質問・不具合のご報告は、メールでお送りください。お使いの iPhone の機種・iOS のバージョン・Bright Cam のバージョン（「設定」→「このアプリについて」）を書いていただくと、早く調べられます。</p>
+<a class="contact-link" href="mailto:regenbogen.dev@gmail.com">メールで問い合わせ（regenbogen.dev@gmail.com）</a>
+<p style="margin-top:14px"><a href="privacy.html">プライバシーポリシー</a></p>
+</div>
+<div class="card">
+<h2>ライセンス</h2>
+<p>Bright Cam はサードパーティのライブラリ・フォント・素材を使っていません。</p>
+</div>
+</div>
+<div lang="en">
+<div class="card"><p>Bright Cam is a camera with its own image processing and subject-aware adjustments that finishes your photos vividly and naturally the moment you shoot.</p>
+<p>Subjects are recognized only on your iPhone, and your photos and information are never sent anywhere. Unprocessed shots use no preset and no subject-aware processing, and the RAW is developed with minimal processing. Noise reduction is very light, and lens distortion is corrected.</p></div>
+<div class="card" id="en-g0">
+<h2>Getting Started</h2>
+<section class="item">
+<h3>1. Open the camera screen</h3>
+<p>Bright Cam opens straight to the camera.</p>
+<figure class="figure"><img src="images/guide-camera-en.jpg" alt="Sample of the camera screen. Along the bottom are the look badge, zoom buttons, shutter, last photo and the front/back camera button." loading="lazy"></figure>
+<p class="note">The numbered circles in the picture match the numbers below.</p>
+<ol>
+<li>The badge above the shutter shows your current look (for example Auto · Landscape 90%). Tap it to open the controls panel.</li>
+<li>The round zoom buttons move smoothly to each lens (0.5, 1, 3 and so on).</li>
+<li>Tap the large round shutter (or press a volume button) to shoot. Photos are saved to the Photos app automatically.</li>
+<li>Tap the small photo at the bottom left to open the Photos app.</li>
+<li>The button at the bottom right switches between the front and back cameras.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Bright Cam opens straight to the camera. The view shows the same area as the photo (3:4), so what you see on screen is what you get. The first time, it asks for permission to use the camera and to add to Photos.</p>
+</details>
+</section>
+<section class="item">
+<h3>2. Pick a preset</h3>
+<p>Tap the badge above the shutter to open the controls panel and pick a look.</p>
+<figure class="figure"><img src="images/guide-panel-en.jpg" alt="Sample of the camera screen with the controls panel open, showing the mode switch, the preset row and the strength slider." loading="lazy"></figure>
+<p class="note">The numbered circles in the picture match the numbers below.</p>
+<ol>
+<li>Tapping the badge opens the controls panel (tap it again to close).</li>
+<li>Choose Auto (the default), a preset (Vivid, Natural and so on) or Unprocessed.</li>
+<li>A slider (0 to 100%) sets how strong the preset is.</li>
+<li>If you are unsure, Auto is a good start. It picks a preset to suit the scene.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Tap the badge above the shutter that shows your current setting (for example "Auto · Landscape 90%" or "Vivid 90%") to open the controls panel and choose Auto (the default), a preset (Vivid, Natural and so on) or Unprocessed. A slider (0 to 100%) sets how strong the preset is. Tap the badge again to close it. If you are unsure, the default, Auto, is a good start. It picks a preset to suit the scene.</p>
+</details>
+</section>
+<section class="item">
+<h3>3. Press the shutter</h3>
+<p>Tap the large round shutter or press a volume button.</p>
+<ol>
+<li>Your photo is saved to the Photos app automatically.</li>
+</ol>
+</section>
+</div>
+<div class="card" id="en-g1">
+<h2>Shooting</h2>
+<section class="item">
+<h3>Zoom</h3>
+<p>Round buttons below the camera view move smoothly to each lens.</p>
+<ol>
+<li>The buttons match your iPhone's lenses (0.5, 1, 2, 3 and so on). The selected button shows the current zoom in amber.</li>
+<li>Touch and hold a button, slide across them, or pinch the screen to bring up a dial and change zoom finely.</li>
+<li>The front camera zooms 1× to 2×.</li>
+<li>With VoiceOver, use Increase / Decrease by 0.1× to fine-tune.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Round zoom buttons are always shown below the camera view, above the shutter. They match your iPhone's lenses (0.5, 1, 2, 3 and so on); tap one to zoom smoothly to it. The selected button shows the current zoom in amber (for example 1.4×). Press and hold a button, or drag sideways on it, and a dial with arc-shaped tick marks slides up; the zoom changes smoothly with your finger. A moment after you let go, it returns to the buttons. Pinching the screen also shows the dial. On an iPhone with an Ultra Wide camera you can go from 0.5× up to twice the telephoto zoom (ranges your iPhone does not have are not shown). The front camera zooms from 1× to 2×. On an iPhone with Camera Control, you can also change the zoom with Camera Control. With VoiceOver, the adjust gesture moves between the buttons, and the actions Increase / Decrease by 0.1× fine-tune it.</p>
+</details>
+</section>
+<section class="item">
+<h3>Front and back cameras</h3>
+<p>Use the button at the bottom right to switch between the front and back cameras.</p>
+<ol>
+<li>The last camera you used is used the next time you open the app (also when shooting from the Lock Screen).</li>
+<li>On the front camera, zoom is 1× to 2× and manual focus is not shown.</li>
+<li>The screen looks like a mirror, but the saved photo keeps the real orientation.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Use the button at the bottom right of the camera screen to switch between the front and back cameras. The last camera you used is used the next time you open the app (also when shooting from the Lock Screen). On the front camera the zoom is 1× to 2×, and manual focus is not shown. The preview looks like a mirror, but the saved photo is not flipped and keeps the real orientation. If the front camera does not support unprocessed shooting, the photo is saved with standard processing and Bright Cam tells you.</p>
+</details>
+</section>
+<section class="item">
+<h3>Using it sideways</h3>
+<p>Hold the iPhone sideways and the buttons and controls panel turn to match.</p>
+<ol>
+<li>The camera screen stays in portrait. It works with either sideways direction.</li>
+<li>Settings, How to Use and purchase screens turn to landscape as a whole when you rotate the iPhone.</li>
+</ol>
+</section>
+<section class="item">
+<h3>Guides (four)</h3>
+<p>Overlay a grid, a level, a histogram and a highlight clipping warning on the camera screen.</p>
+<figure class="figure"><img src="images/guide-guides-en.jpg" alt="Sample of the camera screen with all four guides on: histogram, level, highlight clipping warning and grid." loading="lazy"></figure>
+<p class="note">The numbered circles in the picture match the numbers below.</p>
+<ol>
+<li>Histogram: the distribution of red, green and blue (dark on the left, bright on the right). The amber mark at the right edge means clipping.</li>
+<li>Level: turns amber when you are within 1 degree of level.</li>
+<li>Clipping warning: shows red stripes where the picture is too bright and washes out to white.</li>
+<li>Grid: guide lines to help with composition.</li>
+<li>Turn each one on or off in Settings under Camera Screen Guides.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Overlay a grid, a level, a histogram and a highlight clipping warning on the camera screen. The histogram overlays the red, green and blue distributions (dark on the left, bright on the right; where they overlap the colors mix, and all three together look white; an amber mark at the right edge means clipped highlights). The level turns amber when you are within 1 degree of level. The clipping warning shows red stripes over areas that are so bright they turn pure white (an estimate based on the preview). Turn each on or off in Settings under Camera screen guides.</p>
+</details>
+</section>
+<section class="item">
+<h3>Last Photo</h3>
+<p>Tap the small photo at the bottom left to open the Photos app.</p>
+<ol>
+<li>Your last shot is at the bottom of the library.</li>
+<li>If saving is not finished, a spinner appears and the Photos app opens when saving ends.</li>
+<li>Zoom in and share from the Photos app. Touch and hold the small photo to share Before &amp; After.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Tap the small photo at the bottom left of the camera screen to open the Photos app. Your last shot is at the bottom of the library. If the photo you just took is still being saved, a spinner appears on the small photo and the Photos app opens once saving finishes (opening it earlier would slow down the finishing). Zooming and sharing are done in the Photos app. Touching and holding this small photo lets you share a before-and-after image (see Share Before &amp; After).</p>
+</details>
+</section>
+<section class="item">
+<h3>Resolution and HDR</h3>
+<p>In Settings, choose the resolution (Standard 24MP / Maximum) and whether to save in HDR.</p>
+<ol>
+<li>Resolution is Standard (the default) or Maximum (the largest your iPhone supports, such as 48MP). It changes from the next shot.</li>
+<li>With Save in HDR on (the default), highlights keep their glow. They shine in the Photos app on an HDR-capable screen.</li>
+<li>With it off, only a regular (SDR) photo is saved. Unprocessed is always saved without HDR.</li>
+<li>Save Format is HEIC (10-bit) or JPEG (8-bit). Maximum resolution and HDR take a little longer to save.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>In Settings, Resolution lets you choose Standard (24MP, the default) or Maximum (the largest your iPhone supports, such as 48MP). It changes the pixel count from the next shot. Depending on the model and zoom, the photo may be 24MP or 12MP. With Save in HDR (on by default), photos keep the glow of bright areas as HDR photos (10-bit Display P3 HEIC with a gain map), and bright areas shine in the Photos app on an HDR-capable display. Turn it off to save ordinary (SDR) photos only. Unprocessed always saves without HDR, whatever this setting is, and if HDR is not possible the photo is saved as an ordinary photo. Save format lets you choose HEIC (10-bit) or JPEG (8-bit). Maximum resolution and HDR take a little longer to save.</p>
+</details>
+</section>
+<section class="item">
+<h3>Image stabilization</h3>
+<p>In Settings, Image Stabilization (on by default) chooses a shake-resistant way of shooting.</p>
+<ol>
+<li>When on, dim places and indoor lighting use several combined frames, so saving can take a little longer.</li>
+<li>The lens's optical stabilization is always working.</li>
+<li>Unprocessed photos are taken as a single frame.</li>
+<li>The same setting applies when shooting from the Lock Screen.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>In Settings, Image Stabilization (on by default) chooses whether photos are taken in a shake-resistant way. When on, photos are taken by combining several frames (the lens's optical stabilization is always working). Under indoor lighting and in dim places, several frames are combined to keep detail such as hair and fabric texture (and the darker it is, the more shake-resistant the method), so saving can take a little longer. When off, photos are still taken with the normal quality. The camera view is not stabilized and shows the same area as the photo, so what you see on screen is what you get. Unprocessed photos are taken as a single frame. The same setting applies when you shoot from the Lock Screen.</p>
+</details>
+</section>
+</div>
+<div class="card" id="en-g2">
+<h2>Look</h2>
+<section class="item">
+<h3>Presets (six) and strength</h3>
+<p>Choose from six presets and set how strongly they apply (0 to 100%).</p>
+<ol>
+<li>Vivid (free) is bright, colorful and warm; Natural (free) keeps colors close to the original.</li>
+<li>Premium has deep tones, Clear a clean look, Landscape deep and clear scenery, and Portrait smoother skin (all paid).</li>
+<li>When a person is in the picture, skin is brightened. The Skin Whitening slider (30 at first) adjusts how much.</li>
+<li>Strength is remembered per preset. 0% is almost the same as the iPhone's standard processing.</li>
+<li>The preview uses the same processing as the saved photo, so you can see the result before shooting.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Choose the look of your photo from six presets. Vivid (free) gives bright, warm, colorful results that suit people, flowers, food and city scenes, and is the most vivid of the six. Natural (free) keeps colors close to the original while evening out shadows and blown highlights and reducing noise. Premium (paid) gives deep tones and a three-dimensional feel. Clear (paid) adds transparency and brightness and removes dullness. Landscape (paid) leans cool and a little darker, deep and clear with haze removed, for sky, mountains, sea and greens. Portrait (paid) protects skin tones, adds a gentle warmth and brightness, and smooths skin. With every preset, a person's skin gets a fairer look. How fair is set with the Fair Skin slider, separate from strength (0 to 100, starting at 30; 0 keeps the original skin brightness), and it is remembered for each preset. Preset names stay in English on a Japanese screen, with a short description under each name. Paid presets show a lock and a small "Try" tag, and before purchase tapping one lets you try it on the live view without buying (see "Try the paid presets"). The row shows names only, with no sample pictures (the live view changes as soon as you pick one). Every preset has a strength (0 to 100%), remembered separately for each preset (the defaults are Vivid 90%, Natural 75%, Premium 90%, Clear 90%, Landscape 90% and Portrait 75%). 0% is almost the same as the iPhone's standard processing. When you move the strength, it takes effect immediately on both the screen and the photo you take, at the same strength. Tap Strength, Fair Skin or Brightness (each shows its current value) in the lower row of the controls panel to show that one slider (only Brightness for Unprocessed). Detected subjects appear next to Simple / Manual. While your finger is on the strength, Fair Skin or brightness slider, the panel background and the other controls disappear so you can see the whole picture as you adjust. The preview is finished with the same image processing as the saved photo, so you can see the result before you shoot and the saved photo looks almost the same.</p>
+</details>
+</section>
+<section class="item">
+<h3>Auto (matches the scene)</h3>
+<p>Auto picks a preset to suit the scene. It is free and is the default.</p>
+<ol>
+<li>Portrait for people, Landscape for sky, sea, mountains and plants, and Vivid for food, sunsets and cityscapes.</li>
+<li>It switches only after the same result lasts about 2 to 3 seconds, so it does not flicker.</li>
+<li>A photo is finished with the preset shown on screen when you press the shutter.</li>
+<li>Before purchase, it shoots with Natural instead of Portrait and Vivid instead of Landscape.</li>
+<li>Auto does not work in Unprocessed or Manual.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Auto picks a preset to suit the scene. It is free and is the default (it is first in the preset row of the controls panel). Bright Cam recognizes the scene in the live view (sky, sea, mountains, plants, people, food, sunsets and buildings) only on your iPhone, and chooses as follows. People: Portrait. Scenery of sky, sea, mountains or plants: Landscape (cool, deep and clear). Food, sunsets and city scenes: Vivid (bright, warm and colorful). When the scene is unclear or mixed, it uses Vivid. Auto never picks Premium, Clear or Natural (you can still choose them yourself). It switches only after the same result lasts about two to three seconds, and it slightly favors the current preset near the boundary, so it does not flicker. The photo you take is finished with the preset that was on screen when you pressed the shutter. The badge and the controls panel show the preset in use and its strength, such as "Auto · Landscape 90%". Moving the strength slider changes the strength of the preset in use (remembered for each preset). Before purchase, Auto uses Natural instead of Portrait and Vivid instead of Landscape, and a small hint such as "Go deeper with Landscape" appears over the view (tap it to open the purchase screen; close it with the x; it does not appear too often). The hint does not appear after purchase or when shooting from the Lock Screen. Auto does not work in Unprocessed or Manual (it returns when you leave Manual). Camera Control also lists Auto first in its presets.</p>
+</details>
+</section>
+<section class="item">
+<h3>Subject-aware processing (automatic)</h3>
+<p>Skies, sea, plants, people, buildings, food and sunsets are recognized and adjusted automatically.</p>
+<ol>
+<li>Recognition happens entirely on your iPhone; your photos and information are never sent out.</li>
+<li>For example, sky blues get deeper, plant greens get more vivid, and skin keeps its color and gets smoother.</li>
+<li>The strongest subjects (up to three) are shown with an icon and name when you open the controls panel.</li>
+<li>If a result looks off, lower the strength or shoot with Natural or Unprocessed.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Bright Cam recognizes skies, sea, plants, people (skin), buildings, food and sunsets in the picture, entirely on your iPhone, and applies the right adjustments to each automatically (your photos and information are never sent anywhere). For example, it deepens sky blues, makes plant greens more vivid, and protects and smooths skin. The subjects that are having the strongest effect (up to three) appear as icons with names when you open the controls panel (until something is recognized, it says the subject is detected automatically). The result changes gradually, so it does not flicker. Skin tones are protected in every preset. If you do not like the result, lower the strength, or shoot with Natural or Unprocessed.</p>
+</details>
+</section>
+<section class="item">
+<h3>Subject Light, Color Contrast and HDR Glow</h3>
+<p>These make photos stand out without pushing saturation too far. They are free.</p>
+<ol>
+<li>Subject Light: brightens the main subject, such as a person, flower or dish, and darkens its surroundings a little.</li>
+<li>Color Contrast: warms the subject slightly and cools the background slightly (skin tones are not warmed).</li>
+<li>HDR Glow: saves bright areas such as sky, lights and reflections so they shine more on an HDR-capable screen (iOS 26 and later).</li>
+<li>They scale with the preset strength and do nothing at 0%.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>These make photos stand out without pushing saturation too far (they scale with the preset strength, do nothing at 0%, and are free). Subject Light brightens the main subject of the frame, such as a person, flower or dish, and darkens the surroundings slightly so it lifts off the background. Color Contrast makes the subject a touch warmer and the background a touch cooler (skin tones are not warmed, so they keep their color). They do nothing for scenery that is only sky, sea, mountains or a sunset, when there is no clear subject, or when the subject fills the whole frame (the subject comes from the person or object your iPhone cuts out as foreground, plus the person cutout; only for scenes with people, food or flowers where that cut-out fails does it fall back to the most eye-catching area). Both are applied the same way to the live view and to the saved photo. (In Low Power Mode or when the iPhone is warm, the live view does not show them, but the saved photo still does.) HDR Glow, when Save in HDR is on in Settings, extends the brightness of only the bright areas such as sky, lights and reflections on water so they shine more on an HDR-capable display (you see it in the Photos app on an HDR display; on an ordinary display the photo looks the same as before, and the live view does not show it; iOS 26 or later). It adds nothing to midtones, shadows or skin. HDR Glow does not apply at Maximum resolution (photos larger than 24MP, such as 48MP). For all three, Vivid is the strongest, while Natural and Premium are the most restrained.</p>
+</details>
+</section>
+<section class="item">
+<h3>Compare with the iPhone standard</h3>
+<p>Touch and hold the view to see the iPhone's standard look while you hold.</p>
+<figure class="figure"><img src="images/guide-compare-en.jpg" alt="Sample of the camera screen while touching and holding the view. An iPhone Standard label is shown and no preset is applied." loading="lazy"></figure>
+<p class="note">The numbered circles in the picture match the numbers below.</p>
+<ol>
+<li>Touch and hold the camera view (it works even with the controls panel open).</li>
+<li>While you hold, iPhone Standard appears near the bottom of the view and the view shows the look with no preset.</li>
+<li>Let go to return to your preset.</li>
+<li>A short tap still sets focus and brightness as usual. There is no comparison in Unprocessed.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Touch and hold the camera view to switch to the iPhone's standard look with no preset; "iPhone Standard" appears near the bottom of the view. Let go to return to your preset. It shows right away how much more vivid your photo will be. A short tap still sets focus and brightness as usual. Even with the controls panel open, touching and holding the view hides the panel while you compare. If you press the shutter while comparing, the photo is still saved with your preset. At first, a hint "Touch and hold to compare with the iPhone standard" appears over the view (it goes away after you compare once). Comparison is not available in Unprocessed.</p>
+</details>
+</section>
+<section class="item">
+<h3>Unprocessed shooting</h3>
+<p>Unprocessed gives a natural look: a RAW developed with minimal processing.</p>
+<ol>
+<li>No preset, no subject-aware processing, no multi-frame merging, no sharpening and no local tone mapping.</li>
+<li>Good when you want to decide the finish yourself, or edit in another app later.</li>
+<li>There is no strength setting, and the photo is saved as a regular photo without HDR.</li>
+<li>With Also save RAW off, presets do not capture RAW, so shooting finishes quickly.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Choosing Unprocessed captures a Bayer RAW and develops it with minimal processing: no preset, no subject-aware processing, no multi-frame merging, no sharpening and no local tone mapping. The RAW covers the whole physical lens, so after development the center is cropped to match the zoom you chose. With Also save RAW off, presets do not capture RAW, so shooting finishes quickly. Unprocessed has no preset strength and no subject-aware processing, and saves an ordinary (non-HDR) photo. Use it when you want to decide the look yourself, finish the photo later in an editing app, or keep an untouched natural result.</p>
+</details>
+</section>
+<section class="item">
+<h3>Simple and Manual</h3>
+<p>In the controls panel, switch between Simple and Manual (paid).</p>
+<ol>
+<li>In Simple, sliders adjust strength, skin whitening and brightness. Focus and exposure are automatic.</li>
+<li>In Manual, the ten Develop controls and shutter speed are available instead of presets.</li>
+<li>Tap the screen to set focus and brightness there. When a face appears, a yellow frame keeps focus on it.</li>
+<li>While the controls panel is open, tap outside it to close it.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Mode and brightness are in the controls panel, opened with the badge above the shutter, which shows your current setting: a preset and its strength such as "Vivid 90%", "Manual" or "Unprocessed". In Simple, use the sliders to adjust strength, Fair Skin and brightness. In Manual (paid), the preset row and strength are not shown, and the result is the iPhone's standard photo with only the ten Develop controls applied (no preset and no subject-aware processing). The brightness slider is replaced by the ten Develop controls (next item). Switch back to Simple to return to the preset you had chosen. In Simple, the camera uses automatic exposure and focus. In Manual, you can set the shutter speed yourself on the Shoot tab (next item; focus stays automatic). When a face is in view, a yellow box appears on it, just like the built-in Camera, and focus and brightness keep following that face (with several people, every face gets a box, and focus and brightness stay on the face that was largest at first, for as long as it stays in view). Tapping the screen sets focus and brightness there; when the scene changes a lot, it returns to automatic (or to the face, if there is one). While the controls panel is open, tap outside it (on the picture or the black areas) to close it; that tap does not set focus.</p>
+</details>
+</section>
+</div>
+<div class="card" id="en-g3">
+<h2>Paid Features</h2>
+<section class="item">
+<h3>Try the paid presets</h3>
+<p>Even before purchase, you can try the paid presets on your own live view.</p>
+<figure class="figure"><img src="images/guide-trial-en.jpg" alt="Sample of the camera screen while trying a paid preset. A Trying badge is at the top, presets carry a Try tag, and the shutter has a lock." loading="lazy"></figure>
+<p class="note">The numbered circles in the picture match the numbers below.</p>
+<ol>
+<li>In the preset row, tap one with a lock and a Try tag. Its look is applied to the live view without opening the purchase screen.</li>
+<li>A small Trying badge appears near the top of the view (tap it for the purchase screen).</li>
+<li>Pressing the shutter while trying opens the purchase screen instead of shooting (the shutter carries a small lock).</li>
+<li>After you purchase, you can shoot with that preset. A trial is not carried over to the next time you open the app.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Even before purchase, you can try Premium, Clear, Landscape and Portrait on your own live view. Tap one in the preset row of the controls panel (they carry a lock and a small "Try" tag) and that look is applied to the live view without opening the purchase screen. A small "Trying · Landscape" badge appears near the top of the view (tap it to open the purchase screen). Press-and-hold comparison and the strength slider work too. While you are trying a paid preset, pressing the shutter (the on-screen button, a volume button or Camera Control, all treated the same) does not take a photo; it opens the purchase screen instead (the shutter shows a small lock). After you buy, you can shoot with that preset as it is (nothing is shot automatically). If you close the screen without buying, you stay in the trial. A trial is not carried over to the next launch, which starts with the look you had before trying. Manual and Also save RAW cannot be tried (tapping them opens the purchase screen). There is no trial when shooting from the Lock Screen. Before purchase, Auto does not pick a paid preset (tapping its hint opens the purchase screen).</p>
+</details>
+</section>
+<section class="item">
+<h3>My Presets (paid)</h3>
+<p>Give the current look a name and save it, up to 10.</p>
+<figure class="figure"><img src="images/guide-custom-en.jpg" alt="Sample of the camera screen with the controls panel open and the Save as My Preset button at its bottom." loading="lazy"></figure>
+<p class="note">The numbered circles in the picture match the numbers below.</p>
+<ol>
+<li>Open the controls panel, tap Save as My Preset and enter a name (up to 20 characters).</li>
+<li>Saved ones line up after the six presets in the row. Choosing one gives the same look as when you saved it.</li>
+<li>Rename, delete and reorder them in Settings under My Presets.</li>
+<li>Strength is fixed at the saved value. Before purchase, the save button has a lock and opens the purchase screen.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Give the current look a name and save it as a My Preset (up to 10). Open the controls panel, tap Save as My Preset and enter a name (up to 20 characters). In Simple it remembers the current preset, strength and whitening; in Manual it remembers the ten Develop controls (not the shutter speed). It cannot be saved in Unprocessed (the button is dimmed and cannot be tapped). Saved ones appear after the six presets in the preset row, and choosing one gives the same look as when you saved it. Strength is fixed at the saved value (no slider is shown). Rename, delete and reorder them in Settings under My Presets (deleting asks for confirmation). If you try to save more than 10, you are told to delete one in Settings. After purchase they also work in the Camera Control row and when shooting from the Lock Screen. Before purchase, the save button shows a lock and tapping it opens the purchase screen. If a purchase is refunded, your saved presets are kept and locked.</p>
+</details>
+</section>
+<section class="item">
+<h3>Develop (Manual, paid)</h3>
+<p>In Manual, ten Develop controls shape the brightness and color of a photo.</p>
+<figure class="figure"><img src="images/guide-manual-en.jpg" alt="Sample of the Manual controls panel, showing the mode switch, the Shoot / Develop switch, the row of develop controls and a slider." loading="lazy"></figure>
+<p class="note">The numbered circles in the picture match the numbers below.</p>
+<ol>
+<li>Switch between Simple and Manual. Manual is paid.</li>
+<li>Switch between Shoot and Develop. Develop shows the ten Develop controls.</li>
+<li>Pick Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Temperature, Tint, Vibrance or Saturation and adjust it with one slider.</li>
+<li>The reset button (↺) returns that one control to 0, and Reset All at the left end of the row resets everything.</li>
+<li>Skin Whitening (0 to 100) at the end of the row brightens only the skin of people in the picture.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>In Manual (paid), the controls panel shows ten Develop controls that let you shape the brightness and color of a photo with ten controls: Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Temperature, Tint, Vibrance and Saturation. The last one in the row, Fair Skin (0 to 100), makes only the skin of people in the frame fairer (the further right, the fairer; 0 leaves it as is, and the rest of the picture does not change). Pick a control from the row (it scrolls sideways) and its single slider appears; controls that are not 0 show their value (such as "+40") in place of the icon. The slider has 0 in the middle and moves both ways (Exposure is plus or minus 2, the others minus 100 to plus 100; only Fair Skin starts from 0 at the left end and goes to 100). Tap the reset button (↺) at the right end of the slider to return just that control to 0 (tapping the number works too), or tap Reset All at the left end of the row to return all ten and Fair Skin. Even while the controls panel is closed, the controls that are not 0 and their values (such as "Shadows +40") are listed next to the badge in the black area below the picture. Tap one to open the panel with that control selected, or tap its × to return just that control to 0. When you hold your iPhone sideways, they become small tags with just the name and value (tap to open the panel; you can also reset from the menu that appears when you touch and hold). While you touch the slider, the panel background and the other controls disappear so you can see the picture. While you drag, the camera screen shows the result right away, and the value is saved when you let go. It is layered on top of the iPhone's standard photo (no preset is used), and both the preview and your photo get exactly the same values. It has no effect in Simple mode or before purchase. Your values are remembered, so they are there when you come back to Manual.</p>
+</details>
+</section>
+<section class="item">
+<h3>Shutter speed (Manual, paid)</h3>
+<p>In Manual, Shoot lets you set the shutter speed by hand (1/8000 s to 1 s).</p>
+<ol>
+<li>Tap Shoot in the controls panel to show the slider. Right is slower, left is faster.</li>
+<li>Faster freezes motion and slower blurs it (watch for camera shake in dim places).</li>
+<li>ISO is set automatically to keep the brightness. The f-number cannot be changed because the lens aperture is fixed.</li>
+<li>The reset button (↺) at the right returns it to Auto.</li>
+<li>If stripes appear under indoor LED or fluorescent lights, use 1/100 or 1/50 in eastern Japan, 1/120 or 1/60 in western Japan.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>In Manual, tap Shoot next to Simple / Manual in the controls panel to show the shutter speed slider (tap Develop to go back to the ten Develop controls). Move the slider right for slower speeds (up to 1 second) and left for faster speeds (down to 1/8000 second), roughly one stop at a time. Under indoor lights (LED or fluorescent), fast speeds can show rolling horizontal bands from the lights' flicker. If that happens, choose 1/100 or 1/50 where the mains frequency is 50 Hz (such as eastern Japan and Europe), or 1/120 or 1/60 where it is 60 Hz (such as western Japan and North America). The available range depends on your iPhone model and lens. ISO is set automatically to keep the brightness (shutter priority). Fast speeds freeze motion, and slow speeds let moving things blur (watch for camera shake in dim places). Tap the reset button (↺) on the right to return to Auto. While you set it yourself, the badge on the camera screen shows the speed, such as "Manual 1/30". Switching to Simple returns to automatic exposure, and switching back to Manual uses the same speed again. The f-number cannot be changed, because iPhone lenses have a fixed aperture.</p>
+</details>
+</section>
+<section class="item">
+<h3>Also save RAW (paid)</h3>
+<p>You can keep the RAW (DNG) in the Photos app together with the photo.</p>
+<ol>
+<li>Turn on Also save RAW in Settings (paid).</li>
+<li>The RAW stays together with the regular photo as one item, whatever you shoot with.</li>
+<li>Pro models use ProRAW and the look stays almost the same; other models use a standard RAW, which lowers preset quality (12MP on some models) and makes lens changes a little less smooth.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Turn on Also save RAW in Settings to keep a RAW (DNG) together with the regular photo as one item in the Photos app, whatever you shoot with (Auto, presets, My Presets, Manual or Unprocessed). Pro models use Apple ProRAW, and the look of presets stays almost the same (the on-capture subject mattes are not used; the on-screen detection is used instead). Other models use a standard (Bayer) RAW, so preset photos lose multi-frame merging and look lower in quality (and may be 12MP on some models), and a physical lens is used, so lens changes are a little less smooth. Both make saving slower and files larger. When shooting from the Lock Screen, RAW is attached only with Unprocessed. The DNG is the full lens view, not cropped to your zoom. Save format lets you choose HEIC or JPEG for the finished photo.</p>
+</details>
+</section>
+<section class="item">
+<h3>Purchase and restore</h3>
+<p>The paid features unlock with a single purchase, for good. There are no ads and no subscription.</p>
+<ol>
+<li>Paid: the Premium, Clear, Landscape and Portrait presets, Manual, Also save RAW and My Presets.</li>
+<li>You can try the paid presets on the live view before purchase (shooting needs the purchase).</li>
+<li>After changing iPhones or reinstalling, tap Restore Purchases in Settings.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>The paid features (the Premium, Clear, Landscape and Portrait presets, Manual, Also save RAW, and My Presets) unlock with a single purchase, for good. There are no ads and no subscription (no monthly or yearly payments). You can try a paid preset on the live view before buying (shooting needs the purchase). Tapping Manual, Also save RAW or the save button for My Presets shows the purchase screen, and after you close it things stay as they were. After changing iPhones or reinstalling, tap Restore Purchases in Settings to get it back.</p>
+</details>
+</section>
+</div>
+<div class="card" id="en-g4">
+<h2>Handy Features</h2>
+<section class="item">
+<h3>Share Before &amp; After</h3>
+<p>Turn the photo you just took into one image beside the iPhone's standard look, and send it.</p>
+<figure class="figure wide"><img src="images/guide-share-en.jpg" alt="Sample of the image made by Share Before &amp; After. The iPhone standard look is on the left, your finished look on the right, and the app name is at the bottom right." loading="lazy"></figure>
+<p class="note">The numbered circles in the picture match the numbers below.</p>
+<ol>
+<li>The iPhone's standard look is on the left, labeled Standard. Portrait photos sit side by side; landscape photos stack top and bottom.</li>
+<li>Your finished look is on the right, labeled with its name (for example Vivid).</li>
+<li>A small Bright Cam app name appears at the bottom right.</li>
+<li>Touch and hold the small photo at the bottom left of the camera screen and choose Share Before &amp; After. Send it with Messages, AirDrop and more.</li>
+<li>It is free. The image is not saved to Photos (only if you choose Save Image in the share menu).</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Turn the photo you just took into a single image that sets the iPhone's standard look beside your finished look, and send it with Messages, AirDrop and more. Touch and hold the small photo at the bottom left of the camera screen (Last Photo) and choose Share Before &amp; After. A portrait photo is placed side by side and a landscape photo top and bottom, with the labels "Standard" and the name of your look, and a small "Bright Cam" app name at the bottom right. It is free. The image is made only for sharing and is not saved to Photos (it is saved only if you choose Save Image in the share menu). It cannot be made for Unprocessed photos or for photos saved with the standard look.</p>
+</details>
+</section>
+<section class="item">
+<h3>Shooting from the Lock Screen, Control Center and Action button</h3>
+<p>You can shoot with Bright Cam without unlocking your iPhone.</p>
+<ol>
+<li>Shoot from the camera button on the Lock Screen.</li>
+<li>Add the Bright Cam control to Control Center to open it from there too.</li>
+<li>On an iPhone with an Action button, choose the Bright Cam control for the Action button in the Settings app.</li>
+<li>While locked, your chosen look, strength and subject-aware processing still apply. After purchase, paid presets work too.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>You can shoot with Bright Cam without unlocking, from the camera button on the Lock Screen. Add the Bright Cam control to Control Center to open it from there as well. On an iPhone with an Action button, choose the Bright Cam control for the Action button in the Settings app. While locked, Settings, Last Photo and purchase screens are not shown. Your chosen look (Auto included, which picks presets the same way), its strength and the subject-aware processing apply to Lock Screen shots too; the purchase hint is not shown. If you have purchased, the paid presets and Manual also work while locked, and RAW is saved too with Unprocessed if Also save RAW is on in Settings. Photos that could not be saved to Photos directly while locked are kept temporarily and added to the Photos app when you open Bright Cam.</p>
+</details>
+</section>
+<section class="item">
+<h3>Camera Control (iPhone 16 and later)</h3>
+<p>Press Camera Control to shoot and slide on it to change settings.</p>
+<ol>
+<li>Press to take a photo (while trying a paid preset, the purchase screen opens instead).</li>
+<li>Slide your finger to change zoom, brightness, preset and strength.</li>
+<li>Before purchase the looks are Auto, Vivid, Natural and Unprocessed.</li>
+<li>After purchase, Auto, the six presets, Unprocessed and your My Presets are available.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>On an iPhone with Camera Control, press it to take a photo (while you are trying a paid preset, it opens the purchase screen instead of shooting). Slide your finger on it to change zoom (with the virtual camera only), brightness, preset and strength (strength is not shown for Unprocessed, and neither preset nor strength is shown in Manual). Before purchase you can pick four looks (Auto, Vivid, Natural and Unprocessed; sliding to one of them while trying a paid preset ends the trial); after purchase, Auto, all six presets and Unprocessed, eight in all, with Auto first, plus your My Presets by name.</p>
+</details>
+</section>
+<section class="item">
+<h3>Location</h3>
+<p>Turn on Record location in Settings to add where a photo was taken.</p>
+<ol>
+<li>Bright Cam asks for permission only when you turn this on.</li>
+<li>If access is off, Settings shows a note, and Open Settings takes you to where you can allow it.</li>
+<li>While it is off, no location is recorded.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Turn on Record location in Settings to add where a photo was taken. Bright Cam asks for permission only when you turn this on. If access is off, Settings shows a note, and Open Settings takes you to where you can allow it. While it is off, no location is recorded.</p>
+</details>
+</section>
+<section class="item">
+<h3>First-time intro</h3>
+<p>The first time you open the app, three short intro cards appear over the camera screen.</p>
+<ol>
+<li>Auto finishes photos to suit the scene.</li>
+<li>Touching and holding the view compares it with the standard look.</li>
+<li>Paid presets can be tried before you shoot.</li>
+<li>Close them any time with Skip or the shutter. To see them again, open How to Use and tap Show the intro again.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>The first time you open the app (after the camera permission), three short intro cards appear over the camera screen: Auto finishes photos to suit the scene, touching and holding the view compares it with the standard look, and paid presets can be tried before you shoot. The camera keeps running during the intro, and you can close it any time with Skip or the shutter. After you close it, it does not appear again. To see it again, open How to Use under Settings and tap Show the intro again (Settings closes and the intro appears). It does not appear when shooting from the Lock Screen.</p>
+</details>
+</section>
+</div>
+<div class="card" id="en-g5">
+<h2>Troubleshooting</h2>
+<section class="item">
+<h3>If saving fails</h3>
+<p>If you see Couldn't Save, the photo has not been lost.</p>
+<ol>
+<li>Tap Save Again to try once more.</li>
+<li>If adding to Photos is not allowed, allow it in the Settings app first and then save again.</li>
+</ol>
+</section>
+<section class="item">
+<h3>Shutter sound</h3>
+<p>Bright Cam has no setting to turn off the shutter sound.</p>
+<ol>
+<li>The camera sound cannot be turned off on iPhones sold in Japan.</li>
+<li>In quiet places, please be considerate of the people around you.</li>
+</ol>
+</section>
+</div>
+<div class="card" id="en-g6">
+<h2>FAQ</h2>
+<section class="item">
+<h3>Where are my photos saved?</h3>
+<p>They are saved to the iPhone Photos app.</p>
+<ol>
+<li>Bright Cam does not keep a separate copy.</li>
+<li>It does not send your photos or location anywhere.</li>
+</ol>
+</section>
+<section class="item">
+<h3>Which preset should I choose?</h3>
+<p>If you are unsure, the default, Auto, is fine. It picks for the scene.</p>
+<ol>
+<li>To choose yourself: Vivid for bright, colorful results, Natural for a natural look, Premium for deep, calm colors.</li>
+<li>Clear for a clean, bright look, Landscape for deep, clear sky, mountains and sea, and Portrait for people.</li>
+<li>If it looks too strong, lower the strength (0% is almost the same as the iPhone's standard processing).</li>
+</ol>
+</section>
+<section class="item">
+<h3>What can I use for free?</h3>
+<p>The basics are free: Auto, Vivid, Natural, Unprocessed and more.</p>
+<ol>
+<li>Paid: the Premium, Clear, Landscape and Portrait presets (trying them on the live view is free; shooting is paid).</li>
+<li>Paid: Manual (ten Develop controls), Also save RAW, and My Presets (up to 10).</li>
+<li>The full list of free features is in More Details below.</li>
+</ol>
+<details>
+<summary>More Details</summary>
+<p>Auto, the Vivid and Natural presets (with adjustable strength), Unprocessed, subject-aware processing, Subject Light, Color Contrast, HDR Glow, Save in HDR, image stabilization, resolution (Standard 24MP / Maximum), the zoom buttons and dial, Simple shooting, all four guides, location recording, sharing before-and-after images, and opening from the Lock Screen, Control Center, Action button and Camera Control are free. The Premium, Clear, Landscape and Portrait presets (trying them on the live view is free; shooting is paid), Manual (ten Develop controls), Also save RAW and My Presets (up to 10) are paid.</p>
+</details>
+</section>
+<section class="item">
+<h3>Does my purchase carry over to a new iPhone?</h3>
+<p>Open Bright Cam on the new iPhone with the same Apple ID and tap Restore Purchases in Settings.</p>
+<ol>
+<li>You do not have to pay again.</li>
+</ol>
+</section>
+<section class="item">
+<h3>I see "Camera Unavailable" or similar and can't shoot.</h3>
+<p>Try the following, depending on the message you see.</p>
+<ol>
+<li>If you see Camera Access Is Off: tap Open Settings and allow camera access.</li>
+<li>If you see Saving to Photos Is Off: tap Open Settings and allow adding to Photos.</li>
+<li>If you see Camera Unavailable: another app may be using the camera, or the iPhone may be hot. Wait a moment or close other apps, then open Bright Cam again.</li>
+</ol>
+</section>
+<section class="item">
+<h3>Some photos have no RAW even though I turned on Also save RAW.</h3>
+<p>A RAW is not attached when you shoot from the Lock Screen with anything but Unprocessed, or when the camera does not support RAW.</p>
+<ol>
+<li>If the RAW data could not be captured, or the camera does not support RAW, the photo is saved with standard processing for Unprocessed and without a RAW for other looks, and Bright Cam tells you.</li>
+<li>If saving with the RAW attached fails, the photo is saved again without the RAW (the photo is kept), and Bright Cam tells you once.</li>
+<li>If you see "The photo could not be saved with its RAW, so it was saved without one", the photo itself is saved; only the RAW (DNG) is missing. Check that you have enough storage and shoot again.</li>
+</ol>
+</section>
+</div>
+<div class="card" id="en-contact">
+<h2>Contact</h2>
+<p>For questions or bug reports, please send us an email. Including your iPhone model, iOS version and Bright Cam version (Settings → About This App) helps us look into it faster.</p>
+<a class="contact-link" href="mailto:regenbogen.dev@gmail.com">Contact via Email (regenbogen.dev@gmail.com)</a>
+<p style="margin-top:14px"><a href="privacy.html">Privacy Policy</a></p>
+</div>
+<div class="card">
+<h2>Licenses</h2>
+<p>Bright Cam does not use any third-party libraries, fonts or assets.</p>
+</div>
+</div>
 </div>
 
 <footer>
@@ -309,6 +1133,5 @@
         toggleLang();
     }
 </script>
-
 </body>
 </html>
