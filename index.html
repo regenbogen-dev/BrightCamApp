@@ -28,6 +28,15 @@
         .hero h1 { font-size: 2.4em; font-weight: 700; margin-bottom: 6px; }
         .hero p { font-size: 1.05em; opacity: .95; }
         .hero .accent { width: 64px; height: 4px; border-radius: 2px; background: var(--mark); margin: 16px auto 0; }
+        .compare { position: relative; max-width: 720px; margin: 26px auto 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
+                   box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+        .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .compare img.before { clip-path: inset(0 62% 0 0); }
+        .compare .line { position: absolute; top: 0; bottom: 0; left: 38%; width: 3px; transform: translateX(-50%); background: #fff; box-shadow: 0 0 10px rgba(0,0,0,.4); }
+        .compare .lab { position: absolute; top: 12px; font-size: .85em; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
+        .compare .lab.b { left: 12px; background: rgba(255,255,255,.92); color: #222; }
+        .compare .lab.a { right: 12px; background: var(--mark); color: #111; }
+        .compare-note { font-size: .78em; opacity: .75; margin-top: 8px; }
         .lang-switch { text-align: center; padding: 14px 0 0; }
         .lang-switch button {
             background: none; border: 1.5px solid #fff; color: #fff; padding: 5px 16px;
@@ -79,6 +88,15 @@
     <p lang="ja">シャッターを押すだけで、誰でも鮮やかな写真が撮れるカメラ</p>
     <p lang="en">Just press the shutter. Vivid photos, for anyone.</p>
     <div class="accent" aria-hidden="true"></div>
+    <div class="compare">
+        <img class="after" src="images/hero-after.jpg" alt="">
+        <img class="before" src="images/hero-before.jpg" alt="">
+        <div class="line" aria-hidden="true"></div>
+        <span class="lab b" lang="ja">仕上げ前</span><span class="lab b" lang="en">Before</span>
+        <span class="lab a">Bright Cam</span>
+    </div>
+    <p class="compare-note" lang="ja">同じ写真の、左が仕上げ前、右が Bright Cam の仕上げ（おまかせ・Landscape）です。</p>
+    <p class="compare-note" lang="en">The same photo: before on the left, finished by Bright Cam (Auto · Landscape) on the right.</p>
     <div class="lang-switch"><button onclick="toggleLang()">English / 日本語</button></div>
 </div>
 
